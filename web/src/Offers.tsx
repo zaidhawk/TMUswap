@@ -42,19 +42,19 @@ function ReceivedOfferCard({ offer: o, onChange }: { offer: ReceivedOffer; onCha
     <article className="card">
       <div className="card-head">
         <strong>{o.courseCode}</strong>
-        <span className="badge badge-open">offer</span>
+        <span className="badge badge-open">Offer</span>
       </div>
       <p>
-        A student offers {KIND_LABELS[o.kind].toLowerCase()} <strong>{o.theirSection}</strong> for your{" "}
-        <strong>{o.yourSection}</strong>.
+        A student offers {KIND_LABELS[o.kind].toLowerCase()} <strong className="section-pill">{o.theirSection}</strong>{" "}
+        for your <strong className="section-pill section-pill-want">{o.yourSection}</strong>.
       </p>
       <p className="hint">Accept and you're matched straight away, with the chat open. Declining keeps your request open.</p>
       {error && <p className="error">{error}</p>}
-      <div className="row">
-        <button disabled={busy} onClick={() => answer("accept")}>
+      <div className="card-actions">
+        <button className="small" disabled={busy} onClick={() => answer("accept")}>
           Accept
         </button>
-        <button className="secondary" disabled={busy} onClick={() => answer("decline")}>
+        <button className="secondary small" disabled={busy} onClick={() => answer("decline")}>
           Decline
         </button>
       </div>
@@ -63,10 +63,17 @@ function ReceivedOfferCard({ offer: o, onChange }: { offer: ReceivedOffer; onCha
 }
 
 const STATUS_TEXT: Record<SentOffer["status"], string> = {
-  pending: "Waiting for an answer",
+  pending: "Pending",
   accepted: "Accepted",
   declined: "Declined",
   withdrawn: "Withdrawn",
+};
+
+const STATUS_BADGE: Record<SentOffer["status"], string> = {
+  pending: "badge-pending",
+  accepted: "badge-completed",
+  declined: "badge-cancelled",
+  withdrawn: "badge-cancelled",
 };
 
 // Offers you made from the Board, so you know where each one stands.
@@ -91,22 +98,29 @@ export function SentOffers({ offers, onChange }: { offers: SentOffer[]; onChange
       <div className="cards">
         {offers.map((o) => {
           const waiting = o.status === "pending" && o.requestOpen;
+          const unavailable = o.status === "pending" && !o.requestOpen;
           return (
             <article key={o.id} className="card">
               <div className="card-head">
                 <strong>{o.courseCode}</strong>
-                <span className="badge">
-                  {o.status === "pending" && !o.requestOpen ? "No longer available" : STATUS_TEXT[o.status]}
+                <span className={`badge ${unavailable ? "badge-cancelled" : STATUS_BADGE[o.status]}`}>
+                  {unavailable ? "Unavailable" : STATUS_TEXT[o.status]}
                 </span>
               </div>
-              <p>
-                Your {KIND_LABELS[o.kind].toLowerCase()} <strong>{o.yourSection}</strong> for their{" "}
-                <strong>{o.theirSection}</strong>
-              </p>
+              <div className="swap-row">
+                <span className="kind-tag">{KIND_LABELS[o.kind]}</span>
+                <span className="swap-label">Your</span>
+                <span className="section-pill">{o.yourSection}</span>
+                <span className="swap-arrow" aria-hidden="true">→</span>
+                <span className="swap-label">Their</span>
+                <span className="section-pill section-pill-want">{o.theirSection}</span>
+              </div>
               {waiting && (
-                <button className="secondary" onClick={() => withdraw(o.id)}>
-                  Withdraw offer
-                </button>
+                <div className="card-actions">
+                  <button className="secondary danger small" onClick={() => withdraw(o.id)}>
+                    Withdraw offer
+                  </button>
+                </div>
               )}
             </article>
           );
