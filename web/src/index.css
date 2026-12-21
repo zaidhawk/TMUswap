@@ -458,3 +458,182 @@ table.stats thead th:not(:first-child) {
 .table-scroll {
   overflow-x: auto;
 }
+
+/* 6-box verification code input */
+.otp-form {
+  gap: 16px;
+}
+
+.otp-form h2,
+.otp-subtitle,
+.otp-message {
+  text-align: center;
+}
+
+.otp-subtitle {
+  color: var(--muted);
+  font-size: 0.95em;
+  line-height: 1.45;
+}
+
+.otp-subtitle strong {
+  color: var(--text);
+}
+
+.otp-wrapper {
+  position: relative;
+  margin: 4px 0;
+}
+
+.otp-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  padding: 0;
+  border: none;
+  cursor: text;
+  z-index: 2;
+}
+
+.otp-boxes {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.otp-box {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: rgba(128, 128, 140, 0.08);
+  font-size: 1.65rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.otp-box.filled {
+  border-color: var(--accent);
+  background: rgba(29, 78, 216, 0.08);
+}
+
+.otp-box.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  .otp-box {
+    background: #182234;
+    border-color: rgba(96, 165, 250, 0.45);
+  }
+
+  .otp-box.filled {
+    background: #1c2a42;
+    border-color: #60a5fa;
+  }
+
+  .otp-box.active {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.28);
+  }
+}
+
+.otp-digit {
+  animation: otp-pop 140ms ease-out;
+}
+
+.otp-caret {
+  width: 2px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: otp-blink 1s step-end infinite;
+}
+
+.otp-wrapper.otp-busy .otp-box {
+  border-color: var(--accent);
+  animation: otp-pulse 900ms ease-in-out infinite;
+}
+
+.otp-wrapper.otp-verified .otp-box {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.14);
+  color: #22c55e;
+}
+
+.otp-wrapper.otp-error .otp-boxes {
+  animation: otp-shake 320ms ease-in-out;
+}
+
+.otp-wrapper.otp-error .otp-box {
+  border-color: var(--error);
+}
+
+.otp-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  transition: background-color 200ms ease, opacity 150ms ease;
+}
+
+.otp-submit.verified {
+  background: #16a34a;
+  opacity: 1;
+}
+
+.otp-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: otp-spin 650ms linear infinite;
+}
+
+.otp-check {
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+@keyframes otp-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes otp-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes otp-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes otp-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes otp-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}

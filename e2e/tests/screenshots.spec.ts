@@ -21,7 +21,6 @@ async function phoneStudent(browser: Browser, name: string) {
     code: string;
   };
   await page.getByPlaceholder("123456").fill(code);
-  await page.getByRole("button", { name: "Log in" }).click();
   await page.getByLabel("Display name").fill(name);
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByRole("heading", { name: "My requests" })).toBeVisible();
