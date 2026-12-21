@@ -9,7 +9,10 @@ test("two students sign up, get matched, chat, count down together and complete 
 
   // Opposite requests: Ann has 011 and wants 012; Bob the other way round.
   await postRequest(ann, { have: "011", wants: "012" });
-  await expect(ann.getByText("Lecture: you have 011, you'd take 012")).toBeVisible();
+  const annCard = ann.locator("article", { hasText: "CPS 510" });
+  await expect(annCard).toContainText("Lecture");
+  await expect(annCard).toContainText("011");
+  await expect(annCard).toContainText("012");
   await postRequest(bob, { have: "12", wants: "11" });
 
   // Both hear about the match. Ann's page updates live, without reloading.
@@ -72,7 +75,7 @@ test("a student offers a different section from the Board, and the poster accept
 
   await gus.getByRole("navigation").getByRole("link", { name: "Board" }).click();
   await gus.getByLabel("Search courses").fill("cps 510");
-  const card = gus.locator("article", { hasText: "Has 031" });
+  const card = gus.locator("article", { hasText: /Has\s*031/ });
   await expect(card.getByText(/Posted by Fay/)).toBeVisible();
   await card.getByRole("button", { name: "Offer a swap" }).click();
   await card.getByLabel("Your tutorial section").fill("033");

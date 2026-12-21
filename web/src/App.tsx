@@ -84,22 +84,26 @@ export function App() {
   return (
     <BrowserRouter>
       <header>
-        <h1>
-          <Link to="/" className="brand">
-            TMU Swap
-          </Link>
-        </h1>
-        {ready && (
-          <nav>
-            <NavLink to="/" end>
-              My requests
-            </NavLink>
-            <NavLink to="/board">Board</NavLink>
-            <NavLink to="/new">New request</NavLink>
-            <NavLink to="/account">Account</NavLink>
-            {auth.status === "loggedIn" && auth.user.isAdmin && <NavLink to="/admin">Stats</NavLink>}
-          </nav>
-        )}
+        <div className="header-inner">
+          <h1>
+            <Link to="/" className="brand">
+              TMU Swap
+            </Link>
+          </h1>
+          {ready && (
+            <nav>
+              <NavLink to="/" end>
+                My requests
+              </NavLink>
+              <NavLink to="/board">Board</NavLink>
+              <NavLink to="/account">Account</NavLink>
+              {auth.status === "loggedIn" && auth.user.isAdmin && <NavLink to="/admin">Stats</NavLink>}
+              <NavLink to="/new" className="nav-cta">
+                New request
+              </NavLink>
+            </nav>
+          )}
+        </div>
       </header>
 
       {ready && connection === "offline" && (

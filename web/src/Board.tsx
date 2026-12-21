@@ -95,13 +95,25 @@ function BoardCard({ request: r, onOffered }: { request: BoardRequest; onOffered
   return (
     <article className="card">
       <div className="card-head">
-        <strong>{r.courseCode}</strong>
+        <div className="card-title">
+          <strong>{r.courseCode}</strong>
+          <p className="hint">{r.courseTitle}</p>
+        </div>
         <span className="badge">{kind}</span>
       </div>
-      <p className="hint">{r.courseTitle}</p>
-      <p>
-        Has <strong>{r.have}</strong>, wants <strong>{r.wants.join(", ")}</strong>
-      </p>
+      <div className="swap-row">
+        <span className="swap-label">Has</span>
+        <span className="section-pill">{r.have}</span>
+        <span className="swap-arrow" aria-hidden="true">→</span>
+        <span className="swap-label">Wants</span>
+        <span className="wants-pills">
+          {r.wants.map((w) => (
+            <span key={w} className="section-pill section-pill-want">
+              {w}
+            </span>
+          ))}
+        </span>
+      </div>
       <p className="hint">
         Posted by <strong>{r.isMine ? "you" : (r.postedBy ?? "a student")}</strong> {timeAgo(r.createdAt)}
       </p>
@@ -111,9 +123,11 @@ function BoardCard({ request: r, onOffered }: { request: BoardRequest; onOffered
       {r.myOffer === "declined" && <p className="hint">They declined your offer.</p>}
 
       {!r.isMine && !r.myOffer && !open && (
-        <button className="secondary" onClick={() => setOpen(true)}>
-          Offer a swap
-        </button>
+        <div className="card-actions">
+          <button className="secondary small" onClick={() => setOpen(true)}>
+            Offer a swap
+          </button>
+        </div>
       )}
 
       {open && (

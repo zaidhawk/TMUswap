@@ -65,18 +65,28 @@ export function MyRequests() {
       )}
       <SentOffers offers={offers.sent} onChange={loadOffers} />
       {past.length > 0 && (
-        <>
-          <h3>Past requests</h3>
-          <div className="cards">
+        <details className="past-section">
+          <summary>
+            Past requests <span className="count-pill">{past.length}</span>
+          </summary>
+          <div className="cards past-cards">
             {past.map((r) => (
               <RequestCard key={r.id} request={r} onChange={replace} />
             ))}
           </div>
-        </>
+        </details>
       )}
     </section>
   );
 }
+
+const STATUS_LABELS: Record<SwapRequest["status"], string> = {
+  open: "Open",
+  matched: "Matched",
+  completed: "Completed",
+  cancelled: "Cancelled",
+  expired: "Expired",
+};
 
 function RequestCard({ request, onChange }: { request: SwapRequest; onChange: (r: SwapRequest) => void }) {
   const [editing, setEditing] = useState(false);
@@ -110,18 +120,31 @@ function RequestCard({ request, onChange }: { request: SwapRequest; onChange: (r
   return (
     <article className="card">
       <div className="card-head">
-        <strong>{request.courseCode}</strong>
-        <span className={`badge badge-${request.status}`}>{request.status}</span>
+        <div className="card-title">
+          <strong>{request.courseCode}</strong>
+          <p className="hint">{request.courseTitle}</p>
+        </div>
+        <span className={`badge badge-${request.status}`}>{STATUS_LABELS[request.status]}</span>
       </div>
-      <p className="hint">{request.courseTitle}</p>
-      <p>
-        {KIND_LABELS[request.kind]}: you have <strong>{request.have}</strong>
+
+      <div className="swap-row">
+        <span className="kind-tag">{KIND_LABELS[request.kind]}</span>
+        <span className="swap-label">Have</span>
+        <span className="section-pill">{request.have}</span>
         {!editing && (
           <>
-            , you'd take <strong>{request.wants.join(", ")}</strong>
+            <span className="swap-arrow" aria-hidden="true">→</span>
+            <span className="swap-label">Want</span>
+            <span className="wants-pills">
+              {request.wants.map((w) => (
+                <span key={w} className="section-pill section-pill-want">
+                  {w}
+                </span>
+              ))}
+            </span>
           </>
         )}
-      </p>
+      </div>
 
       {editing && (
         <form
@@ -152,11 +175,11 @@ function RequestCard({ request, onChange }: { request: SwapRequest; onChange: (r
       {error && <p className="error">{error}</p>}
 
       {request.status === "open" && !editing && (
-        <div className="row">
-          <button className="secondary" disabled={busy} onClick={() => setEditing(true)}>
+        <div className="card-actions">
+          <button className="secondary small" disabled={busy} onClick={() => setEditing(true)}>
             Edit
           </button>
-          <button className="secondary danger" disabled={busy} onClick={cancel}>
+          <button className="secondary danger small" disabled={busy} onClick={cancel}>
             Cancel request
           </button>
         </div>
