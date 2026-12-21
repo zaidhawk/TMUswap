@@ -308,3 +308,51 @@ describe("live match updates", () => {
     expect(await eveHears).toBe(false);
   });
 });
+
+describe("chat inbox and unread counts", () => {
+  it("lists open chats with unread counts, notifies users, and clears on read", async () => {
+    const { ann, bob, matchId } = await pairMatch();
+    const bobSocket = await connect(bob.cookie);
+    const bobAlert = next<{ matchId: string; body: string }>(bobSocket, "chat:message");
+
+    // Ann sends two messages while Bob is on another page (not in the match room).
+    const annSocket = await joined(ann, matchId);
+    expect((await emit(annSocket, "message:send", { matchId, body: "Hey!" })).ok).toBe(true);
+    expect((await emit(annSocket, "message:send", { matchId, body: "Free at 3?" })).ok).toBe(true);
+    expect(await bobAlert).toMatchObject({ matchId, body: "Hey!" });
+
+    // Bob sees 2 unread messages; Ann sees 0 since she sent them.
+    const bobInbox = (await bob.agent.get("/matches/chats").expect(200)).body;
+    expect(bobInbox.totalUnread).toBe(2);
+    expect(bobInbox.chats).toHaveLength(1);
+    expect(bobInbox.chats[0]).toMatchObject({
+      matchId,
+      courseCode: "CPS 510",
+      otherNames: ["Student ann"],
+      unreadCount: 2,
+      lastMessage: { body: "Free at 3?" },
+    });
+
+    const annInbox = (await ann.agent.get("/matches/chats").expect(200)).body;
+    expect(annInbox.totalUnread).toBe(0);
+
+    // Bob opens the chat and marks it read.
+    const bobReadEvent = next<{ matchId: string }>(bobSocket, "chat:read");
+    await bob.agent.post(`/matches/${matchId}/read`).expect(200);
+    expect(await bobReadEvent).toEqual({ matchId });
+
+    const afterRead = (await bob.agent.get("/matches/chats").expect(200)).body;
+    expect(afterRead.totalUnread).toBe(0);
+    expect(afterRead.chats[0].unreadCount).toBe(0);
+  });
+
+  it("hides proposed matches from chats and blocks non members from marking read", async () => {
+    const { ann, matchId } = await pairMatch({ accepted: false });
+    const eve = await loginReady(app, "eve@torontomu.ca");
+
+    const inbox = (await ann.agent.get("/matches/chats").expect(200)).body;
+    expect(inbox).toEqual({ chats: [], totalUnread: 0 });
+
+    await eve.agent.post(`/matches/${matchId}/read`).expect(403);
+  });
+});

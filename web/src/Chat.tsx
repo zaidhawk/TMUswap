@@ -22,12 +22,17 @@ export function Chat({ matchId, myUserId, canSend }: Props) {
     const socket = getSocket();
     let typingTimer: ReturnType<typeof setTimeout> | undefined;
 
+    function markRead() {
+      api(`/matches/${matchId}/read`, { method: "POST" }).catch(() => {});
+    }
+
     function sync() {
       socket.emit("match:join", matchId, () => {});
       api<{ messages: ChatMessage[] }>(`/matches/${matchId}/messages`)
         .then(({ messages }) => {
           setMessages(messages);
           setHasOlder(messages.length === PAGE_SIZE);
+          markRead();
         })
         .catch(() => setError("Couldn't load the chat."));
     }
@@ -37,6 +42,7 @@ export function Chat({ matchId, myUserId, canSend }: Props) {
       // Our own message may already be on screen from the send acknowledgement.
       setMessages((current) => (current.some((m) => m.id === message.id) ? current : [...current, message]));
       setTyping(null);
+      if (message.senderId !== myUserId) markRead();
     }
 
     function onTyping(event: { matchId: string; displayName: string }) {
@@ -56,7 +62,7 @@ export function Chat({ matchId, myUserId, canSend }: Props) {
       socket.off("message:new", onMessage);
       socket.off("typing", onTyping);
     };
-  }, [matchId]);
+  }, [matchId, myUserId]);
 
   // Keep the newest message in view.
   useEffect(() => {

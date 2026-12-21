@@ -5,7 +5,7 @@ import { config } from "../config.js";
 import { findSessionUser } from "../auth/middleware.js";
 import { SESSION_COOKIE } from "../auth/sessions.js";
 import type { User } from "../db/schema.js";
-import { isMatchMember, sendMessage } from "../chat/service.js";
+import { isMatchMember, matchMemberUserIds, sendMessage } from "../chat/service.js";
 
 let io: Server | null = null;
 
@@ -86,6 +86,8 @@ export function attachRealtime(httpServer: HttpServer): Server {
           return;
         }
         emitToMatch(input.data.matchId, "message:new", result.message);
+        const memberIds = await matchMemberUserIds(input.data.matchId);
+        emitToUsers(memberIds, "chat:message", result.message);
         ack({ ok: true, message: result.message });
       } catch (err) {
         console.error("message:send failed:", err);

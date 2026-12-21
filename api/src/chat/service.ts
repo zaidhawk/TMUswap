@@ -1,4 +1,5 @@
-import { and, count, desc, eq, gt, lt, or } from "drizzle-orm";
+import { and, count, desc, eq, gt, inArray, lt, ne, or, sql } from "drizzle-orm";
+import { alias } from "drizzle-orm/pg-core";
 import { z } from "zod";
 import { db } from "../db/index.js";
 import { courses, matches, matchMembers, messages, sections, swapRequests, users, type User } from "../db/schema.js";
@@ -30,6 +31,26 @@ export type ChatMessage = {
   createdAt: Date;
 };
 
+export type ChatThread = {
+  matchId: string;
+  status: "accepted" | "counting_down" | "completed" | "failed";
+  courseCode: string;
+  courseTitle: string;
+  kind: "lecture" | "lab" | "tutorial";
+  gives: string;
+  gets: string;
+  otherNames: string[];
+  createdAt: Date;
+  lastMessage: {
+    id: string;
+    senderId: string;
+    senderName: string | null;
+    body: string;
+    createdAt: Date;
+  } | null;
+  unreadCount: number;
+};
+
 export async function isMatchMember(matchId: string, userId: string): Promise<boolean> {
   const [row] = await db
     .select({ requestId: matchMembers.requestId })
@@ -37,6 +58,140 @@ export async function isMatchMember(matchId: string, userId: string): Promise<bo
     .innerJoin(swapRequests, eq(swapRequests.id, matchMembers.requestId))
     .where(and(eq(matchMembers.matchId, matchId), eq(swapRequests.userId, userId)));
   return row !== undefined;
+}
+
+export async function matchMemberUserIds(matchId: string): Promise<string[]> {
+  const rows = await db
+    .select({ userId: swapRequests.userId })
+    .from(matchMembers)
+    .innerJoin(swapRequests, eq(swapRequests.id, matchMembers.requestId))
+    .where(eq(matchMembers.matchId, matchId));
+  return rows.map((r) => r.userId);
+}
+
+// Marks every message in this match as read for the user.
+export async function markChatRead(matchId: string, userId: string): Promise<boolean> {
+  const [row] = await db
+    .select({ requestId: matchMembers.requestId })
+    .from(matchMembers)
+    .innerJoin(swapRequests, eq(swapRequests.id, matchMembers.requestId))
+    .where(and(eq(matchMembers.matchId, matchId), eq(swapRequests.userId, userId)));
+  if (!row) return false;
+
+  await db
+    .update(matchMembers)
+    .set({ lastReadAt: sql`now()` })
+    .where(and(eq(matchMembers.matchId, matchId), eq(matchMembers.requestId, row.requestId)));
+  return true;
+}
+
+const CHAT_OPEN_LIST = ["accepted", "counting_down", "completed", "failed"] as const;
+const givesSection = alias(sections, "gives_section");
+const getsSection = alias(sections, "gets_section");
+
+// Lists all open or past match chats for this user, newest activity first, with unread counts.
+export async function listChats(userId: string): Promise<{ chats: ChatThread[]; totalUnread: number }> {
+  const mine = await db
+    .select({
+      matchId: matches.id,
+      status: matches.status,
+      createdAt: matches.createdAt,
+      lastReadAt: matchMembers.lastReadAt,
+      courseCode: courses.code,
+      courseTitle: courses.title,
+      kind: givesSection.kind,
+      gives: givesSection.label,
+      gets: getsSection.label,
+    })
+    .from(matchMembers)
+    .innerJoin(swapRequests, eq(swapRequests.id, matchMembers.requestId))
+    .innerJoin(matches, eq(matches.id, matchMembers.matchId))
+    .innerJoin(givesSection, eq(givesSection.id, matchMembers.givesSectionId))
+    .innerJoin(getsSection, eq(getsSection.id, matchMembers.getsSectionId))
+    .innerJoin(courses, eq(courses.id, givesSection.courseId))
+    .where(and(eq(swapRequests.userId, userId), inArray(matches.status, [...CHAT_OPEN_LIST])));
+
+  if (mine.length === 0) return { chats: [], totalUnread: 0 };
+
+  const matchIds = mine.map((m) => m.matchId);
+
+  const otherRows = await db
+    .select({
+      matchId: matchMembers.matchId,
+      userId: swapRequests.userId,
+      displayName: users.displayName,
+    })
+    .from(matchMembers)
+    .innerJoin(swapRequests, eq(swapRequests.id, matchMembers.requestId))
+    .innerJoin(users, eq(users.id, swapRequests.userId))
+    .where(and(inArray(matchMembers.matchId, matchIds), ne(swapRequests.userId, userId)));
+
+  const otherNamesByMatch = new Map<string, string[]>();
+  for (const row of otherRows) {
+    const list = otherNamesByMatch.get(row.matchId) ?? [];
+    list.push(row.displayName ?? "A student");
+    otherNamesByMatch.set(row.matchId, list);
+  }
+
+  // Load messages across these matches newest first to find the latest message and unread count.
+  const msgRows = await db
+    .select({
+      id: messages.id,
+      matchId: messages.matchId,
+      senderId: messages.senderId,
+      senderName: users.displayName,
+      body: messages.body,
+      createdAt: messages.createdAt,
+    })
+    .from(messages)
+    .innerJoin(users, eq(users.id, messages.senderId))
+    .where(inArray(messages.matchId, matchIds))
+    .orderBy(desc(messages.createdAt), desc(messages.id));
+
+  const lastReadByMatch = new Map(mine.map((m) => [m.matchId, m.lastReadAt]));
+  const lastMsgByMatch = new Map<string, ChatThread["lastMessage"]>();
+  const unreadByMatch = new Map<string, number>();
+
+  for (const msg of msgRows) {
+    if (!lastMsgByMatch.has(msg.matchId)) {
+      lastMsgByMatch.set(msg.matchId, {
+        id: msg.id,
+        senderId: msg.senderId,
+        senderName: msg.senderName,
+        body: msg.body,
+        createdAt: msg.createdAt,
+      });
+    }
+    if (msg.senderId !== userId) {
+      const lastRead = lastReadByMatch.get(msg.matchId);
+      if (!lastRead || msg.createdAt > lastRead) {
+        unreadByMatch.set(msg.matchId, (unreadByMatch.get(msg.matchId) ?? 0) + 1);
+      }
+    }
+  }
+
+  const chats: ChatThread[] = mine.map((m) => ({
+    matchId: m.matchId,
+    status: m.status as ChatThread["status"],
+    courseCode: m.courseCode,
+    courseTitle: m.courseTitle,
+    kind: m.kind,
+    gives: m.gives,
+    gets: m.gets,
+    otherNames: otherNamesByMatch.get(m.matchId) ?? [],
+    createdAt: m.createdAt,
+    lastMessage: lastMsgByMatch.get(m.matchId) ?? null,
+    unreadCount: unreadByMatch.get(m.matchId) ?? 0,
+  }));
+
+  chats.sort((a, b) => {
+    const timeA = (a.lastMessage?.createdAt ?? a.createdAt).getTime();
+    const timeB = (b.lastMessage?.createdAt ?? b.createdAt).getTime();
+    return timeB - timeA;
+  });
+
+  const totalUnread = chats.reduce((sum, c) => sum + c.unreadCount, 0);
+  return { chats, totalUnread };
 }
 
 type SendResult = { ok: true; message: ChatMessage } | { ok: false; status: number; error: string };
@@ -65,6 +220,7 @@ export async function sendMessage(user: User, matchId: string, rawBody: unknown)
     .insert(messages)
     .values({ matchId, senderId: user.id, body: body.data })
     .returning();
+  await markChatRead(matchId, user.id);
   if (MONEY_PATTERN.test(body.data)) {
     flagMoneyMention(user, matchId, saved!.id).catch((err) => console.error("Money flag failed:", err));
   }
