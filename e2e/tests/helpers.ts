@@ -16,7 +16,6 @@ export async function signUp(browser: Browser, name: string): Promise<Page> {
   const res = await page.request.get(`${API_URL}/test/last-code`, { params: { email } });
   const { code } = (await res.json()) as { code: string };
   await page.getByPlaceholder("123456").fill(code);
-  await page.getByRole("button", { name: "Log in" }).click();
 
   await page.getByLabel("Display name").fill(name);
   await page.getByRole("button", { name: "Continue" }).click();
