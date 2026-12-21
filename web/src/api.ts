@@ -100,6 +100,26 @@ export type ChatMessage = {
   createdAt: string;
 };
 
+export type ChatThread = {
+  matchId: string;
+  status: "accepted" | "counting_down" | "completed" | "failed";
+  courseCode: string;
+  courseTitle: string;
+  kind: SectionKind;
+  gives: string;
+  gets: string;
+  otherNames: string[];
+  createdAt: string;
+  lastMessage: {
+    id: string;
+    senderId: string;
+    senderName: string | null;
+    body: string;
+    createdAt: string;
+  } | null;
+  unreadCount: number;
+};
+
 export type Stats = {
   totals: {
     signUps: number;

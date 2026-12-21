@@ -6,7 +6,7 @@ import { db } from "../db/index.js";
 import { courses, matches, matchMembers, sections, swapRequests, users } from "../db/schema.js";
 import { currentUser, requireAuth } from "../auth/middleware.js";
 import { parseBody } from "../validate.js";
-import { loadMessages } from "../chat/service.js";
+import { listChats, loadMessages, markChatRead } from "../chat/service.js";
 import { emitToUsers } from "../realtime/io.js";
 import { endMatch, tryMatchRequest } from "./engine.js";
 import { COUNTDOWN_LEAD_MS, clock, countdownBlockedReason, swapSteps } from "./countdown.js";
@@ -179,6 +179,11 @@ async function respond(
 export const matchesRouter = Router();
 matchesRouter.use(requireAuth);
 
+// Lists all active and past match conversations for the current user along with unread counts.
+matchesRouter.get("/chats", async (_req, res) => {
+  res.json(await listChats(currentUser(res).id));
+});
+
 matchesRouter.get("/:id", async (req, res) => {
   const id = parseMatchId(req.params.id, res);
   if (!id) return;
@@ -203,6 +208,21 @@ matchesRouter.get("/:id/messages", async (req, res) => {
   }
   const before = z.uuid().safeParse(req.query.before);
   res.json({ messages: await loadMessages(id, before.success ? before.data : undefined) });
+});
+
+// Marks a match chat as read for the current user and updates their other open tabs.
+matchesRouter.post("/:id/read", async (req, res) => {
+  const id = parseMatchId(req.params.id, res);
+  if (!id) return;
+
+  const userId = currentUser(res).id;
+  const ok = await markChatRead(id, userId);
+  if (!ok) {
+    res.status(403).json(errors[403]);
+    return;
+  }
+  emitToUsers([userId], "chat:read", { matchId: id });
+  res.json({ ok: true });
 });
 
 // Accept or decline a proposed match. When everyone accepts, the match becomes "accepted".

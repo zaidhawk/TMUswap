@@ -64,6 +64,13 @@
       "when": 1792624882477,
       "tag": "0008_swap_offers",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797860051572,
+      "tag": "0009_chat_last_read",
+      "breakpoints": true
     }
   ]
 }

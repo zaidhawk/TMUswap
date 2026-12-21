@@ -6,6 +6,7 @@ import { DisplayNameForm } from "./DisplayNameForm";
 import { MyRequests } from "./MyRequests";
 import { NewRequest } from "./NewRequest";
 import { Board } from "./Board";
+import { Chats } from "./Chats";
 import { MatchPage } from "./MatchPage";
 import { Account } from "./Account";
 import { Rules } from "./Rules";
@@ -22,29 +23,49 @@ type Auth =
 export function App() {
   const [auth, setAuth] = useState<Auth>({ status: "loading" });
   const [newMatchId, setNewMatchId] = useState<string | null>(null);
+  const [unreadChats, setUnreadChats] = useState(0);
   const [connection, setConnection] = useState<"connecting" | "online" | "offline">("connecting");
   const ready = auth.status === "loggedIn" && Boolean(auth.user.displayName);
   const dismissNewMatch = useCallback(() => setNewMatchId(null), []);
 
-  // Once logged in, open the live connection: watch for new matches on any page, and for the
-  // connection dropping (Wi-Fi, phone sleeping, server restarting).
+  const refreshUnread = useCallback(() => {
+    api<{ totalUnread: number }>("/matches/chats")
+      .then(({ totalUnread }) => setUnreadChats(totalUnread))
+      .catch(() => {});
+  }, []);
+
+  // Once logged in, open the live connection: watch for new matches and chat messages on any page,
+  // and track when the connection drops (Wi-Fi, phone sleeping, server restarting).
   useEffect(() => {
     if (!ready) return;
+    refreshUnread();
     const socket = getSocket();
-    const onNewMatch = (event: { matchId: string }) => setNewMatchId(event.matchId);
-    const onConnect = () => setConnection("online");
+    const onNewMatch = (event: { matchId: string }) => {
+      setNewMatchId(event.matchId);
+      refreshUnread();
+    };
+    const onConnect = () => {
+      setConnection("online");
+      refreshUnread();
+    };
     const onDisconnect = () => setConnection("offline");
     socket.on("match:new", onNewMatch);
+    socket.on("match:updated", refreshUnread);
+    socket.on("chat:message", refreshUnread);
+    socket.on("chat:read", refreshUnread);
     socket.on("connect", onConnect);
     socket.on("disconnect", onDisconnect);
     socket.on("connect_error", onDisconnect);
     return () => {
       socket.off("match:new", onNewMatch);
+      socket.off("match:updated", refreshUnread);
+      socket.off("chat:message", refreshUnread);
+      socket.off("chat:read", refreshUnread);
       socket.off("connect", onConnect);
       socket.off("disconnect", onDisconnect);
       socket.off("connect_error", onDisconnect);
     };
-  }, [ready]);
+  }, [ready, refreshUnread]);
 
   // Ask the API who we are. A 401 just means "not logged in".
   function loadSession() {
@@ -71,6 +92,7 @@ export function App() {
     disconnectSocket();
     setConnection("connecting");
     setNewMatchId(null);
+    setUnreadChats(0);
     setAuth({ status: "loggedOut" });
   }
 
@@ -96,6 +118,14 @@ export function App() {
                 My requests
               </NavLink>
               <NavLink to="/board">Board</NavLink>
+              <NavLink to="/chats" className="nav-chats">
+                Chats
+                {unreadChats > 0 && (
+                  <span className="nav-badge" aria-label={`${unreadChats} unread messages`}>
+                    {unreadChats > 99 ? "99+" : unreadChats}
+                  </span>
+                )}
+              </NavLink>
               <NavLink to="/account">Account</NavLink>
               {auth.status === "loggedIn" && auth.user.isAdmin && <NavLink to="/admin">Stats</NavLink>}
               <NavLink to="/new" className="nav-cta">
@@ -118,6 +148,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<MyRequests />} />
             <Route path="/board" element={<Board />} />
+            <Route path="/chats" element={<Chats myUserId={auth.user.id} />} />
             <Route path="/new" element={<NewRequest />} />
             <Route path="/matches/:id" element={<MatchPage user={auth.user} />} />
             <Route
