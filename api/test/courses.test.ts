@@ -54,10 +54,21 @@ describe("seeding", () => {
     expect(count).toBeGreaterThan(10);
     const rows = await db.select().from(courses);
     expect(rows).toHaveLength(count);
-    // Every faculty is covered, not just computer science.
+    // Every faculty is covered, including undergraduate and graduate courses.
     const codes = rows.map((r) => r.code);
     expect(codes).toEqual(
-      expect.arrayContaining(["CPS 109", "MEC 222", "MTH 140", "CEN 100", "NMA 111", "BLG 143", "NSE 111", "ACC 100"]),
+      expect.arrayContaining([
+        "CPS 109",
+        "MEC 222",
+        "MTH 140",
+        "CEN 100",
+        "NMA 111",
+        "BLG 143",
+        "NSE 111",
+        "ACC 100",
+        "CP 8101",
+        "DS 8001",
+      ]),
     );
   });
 });
