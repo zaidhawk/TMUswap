@@ -98,14 +98,16 @@ export function MatchPage({ user }: { user: User }) {
 
   return (
     <section className={chatOpen ? "full match-layout with-chat" : "match-layout"}>
-      <div className="match-info">
+      <div className="match-head">
         <h2>
           {match.courseCode} {KIND_LABELS[match.kind].toLowerCase()} swap
         </h2>
         <p className="hint">
           {match.courseTitle} · {match.size === 2 ? "2-way" : "3-way"} swap
         </p>
+      </div>
 
+      <div className="match-info">
         <div className="card">
           <p>
             You give <strong>{me.gives}</strong> and get <strong>{me.gets}</strong>

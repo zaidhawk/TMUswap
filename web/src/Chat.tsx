@@ -111,15 +111,16 @@ export function Chat({ matchId, myUserId, canSend }: Props) {
   }
 
   return (
-    <div className="chat">
+    <div className="card chat">
       <h3>Chat</h3>
       <div className="chat-log">
+        <div className="chat-spacer" aria-hidden="true" />
         {hasOlder && (
           <button className="link" onClick={loadOlder}>
             Load earlier messages
           </button>
         )}
-        {messages.length === 0 && <p className="hint">No messages yet. Say hi and agree on a time.</p>}
+        {messages.length === 0 && <p className="hint chat-empty-note">No messages yet. Say hi and agree on a time.</p>}
         {messages.map((m) => (
           <div key={m.id} className={m.senderId === myUserId ? "bubble mine" : "bubble"}>
             {m.senderId !== myUserId && <span className="hint">{m.senderName}</span>}
