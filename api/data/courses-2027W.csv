@@ -44,6 +44,38 @@ ACS 800,Senior Group Project
 ACS 900,Senior Seminar
 ACS 910,Fellowship Practicum
 ACS 950,Directed Research Course
+AE 8102,Advanced Fluid Mechanics
+AE 8104,Advanced Heat Transmission I
+AE 8105,Advanced Heat Transmission II
+AE 8106,Advanced Mechanics of Solids
+AE 8108,Aircraft Turbine Engines
+AE 8115,Finite Element Method in Engineering
+AE 8116,Flight Dynamics and Control of Aircraft
+AE 8119,Introduction to Composite Materials
+AE 8121,High Speed Aerodynamics
+AE 8129,Rocket Propulsion
+AE 8133,Space Mechanics
+AE 8135,Directed Studies in Aerospace Eng.
+AE 8137,Advanced Systems Control
+AE 8138,Computational Dynamics
+AE 8139,Multi-Disciplinary Design Optimization of Aerospace Systems
+AE 8140,Advanced Aerospace Structural Design
+AE 8141,Advanced Aerospace Manufacturing
+AE 8142,Aerospace Thermal Engineering
+AE 8143,Avionics and Navigation
+AE 8144,Computational Methods in Aerodynamic Analysis
+AE 8145,Nanomaterials and Nanocomposities
+AE 8146,Applied Aerodynamics
+AE 8147,Testing and Evaluation of Composites
+AE 8148,Spacecraft Dynamics and Control
+AE 8149,Aerospace Systems Design
+AE 8150,Special Topics: Aerodynamics & Propulsion
+AE 8151,Special Topics: Structures & Manufacturing
+AE 8152,Special Topics: Avionics & Systems
+AE 8200,Diploma Report
+AE 8201,Aircraft Certification
+AE 8202,Aircraft Safety & Reliability
+AE 8203,Aircraft Systems Integration
 AER 150,Aerospace History
 AER 222,Engineering Design and Graphical Communication
 AER 309,Basic Thermodynamics
@@ -118,10 +150,72 @@ AFF 714,Financial Modeling II
 AFF 811,Financial Risk Management
 AFF 813,Mergers and Acquisitions
 AFF 823,Private Equity
+AM 8000,Master’s Seminar
+AM 8001,Analysis and Probability
+AM 8002,Discrete Mathematics and Its Applications
+AM 8101,Principles and Techniques in Applied Math
+AM 8102,Advanced Numerical Analysis
+AM 8201,Financial Mathematics
+AM 8204,Topics in Discrete Mathematics
+AM 8205,Applied Statistical Methods
+AM 8206,Partial Differential Equations
+AM 8207,Topics in Biomathematics
+AM 8208,Topics in Mathematics
+AM 8209,Directed Studies in Mathematics
+AM 8210,Mathematical Biology
+AM 8211,Non-Linear Programming and Applications
+AM 8212,Introduction to Fluid Dynamics
+AM 8213,Financial Mathematics II
+AM 8214,Computational Complexity
+AM 8215,Stochastic Processes
+AM 9000,PhD Seminar
+AM 9001,Advanced Topics in Discrete Mathematics
+AM 9002,Advanced Topics in Financial Mathematics
+AM 9003,Advanced Topics in Biomathematics and Fluids
+AM 9004,Dir. Studies Math Model/Method
 ANT 100,Introduction to Anthropology
 ANT 200,Decoding Culture
 ANT 306,"Language, Culture, and Power"
 ANT 900,Anthropology Capstone
+AR 8101,Studio in Critical Practice
+AR 8102,Seminar in Critical Practice
+AR 8103,Studio in Collaborative Practice
+AR 8104,Seminar in Contemporary and Future Practice
+AR 8105,Intensive Research Studio and Seminar
+AR 8106,Current Topics in Architectural Praxis
+AR 8109,Contemporary Architectural Theory
+AR 8110,Thesis and Design Research
+AR 8201,Advanced Construction Case Studies
+AR 8202,Architectural Theory Since 1968
+AR 8203,Architectural Writing
+AR 8204,Architecture in Public Policy
+AR 8205,The Architecture of Urban Housing
+AR 8206,Canadian Architecture Since 1945
+AR 8207,Contemporary Theories of Urbanism
+AR 8208,Creating Space Simulation
+AR 8209,Advanced Design Methods
+AR 8210,Digital Tools
+AR 8211,Ecology
+AR 8212,Fire Safety in the Built Environment
+AR 8213,Glass in Architecture
+AR 8214,Heritage Conservation Theory and Practice
+AR 8215,How Buildings Work
+AR 8216,Landscape and Ecological Design
+AR 8217,"Landscape Design, Theory, and Application"
+AR 8218,Performance Modeling
+AR 8219,The Small Building
+AR 8220,Sustainable Ratings Systems
+AR 8221,Architectural Representation
+AR 8222,Sustainable Housing Design
+AR 8223,Building Management System
+AR 8224,Designing the Productive City
+AR 8225,Globalization and Construction
+AR 8226,Directed Studies in Canadian Construction
+AR 8227,Minimal Housing
+AR 8228,Research Seminar: Global Communities
+AR 8229,Research Seminar: Emerging Technologies
+AR 8230,Research Seminar: Sustainable Design
+AR 8231,Selected Topics
 ARB 101,Introductory Arabic I
 ARB 201,Introductory Arabic II
 ARB 300,Principles in Arabic Writing
@@ -197,6 +291,38 @@ BCH 550,Glycobiology
 BCH 560,Protein Structure and Function
 BCH 580,Cell Signalling
 BCH 880,Advanced Biochemistry Laboratory
+BE 8001,Foundations of Biomedical Engineering
+BE 8002,Seminars in Biomedical Engineering
+BE 8003,Directed Studies in Biomedical Engineering
+BE 8101,Rehabilitation Engineering
+BE 8102,Design of Bio-MEMS
+BE 8103,Computations in Genetic Eng.
+BE 8104,Biomedical System Modeling
+BE 8105,Advanced Medical Image Analysis
+BE 8106,Advanced Magnetic Resonance Imaging
+BL 8100,Building Science Theory
+BL 8101,Building Envelope Systems
+BL 8102,Ecological and Resource Efficient Design
+BL 8103,Energy Efficient Bldg Services
+BL 8104,Building Design Seminar/Studio
+BL 8201,"Sustainability, Heritage and Existing Buildings"
+BL 8202,Building Automation
+BL 8203,"Health, Human Comfort and Indoor Environment"
+BL 8204,Building Performance Simulation/Modeling
+BL 8205,Fire Safety Design
+BL 8206,Advanced Acoustic Design
+BL 8207,Building Performance Assessment
+BL 8208,Detail Design Project
+BL 8209,Directed Studies in Building Science
+BL 8210,Building Science and Architectural Research Methods
+BL 8211,Lighting Design in Buildings
+BL 8212,Renewable Energy Systems in Buildings
+BL 8213,Passive House Design and Construction
+BL 8214,Life Cycle Assessment
+BL 8215,Building Envelope Restoration
+BL 8216,Special Topics
+BL 9105,Advanced Building Science Seminar
+BL 9202,Directed Studies in Building Science (PhD)
 BLG 101,Anatomy and Physiology I
 BLG 111,Anatomy and Physiology II
 BLG 131,Microbiology for Nursing
@@ -304,6 +430,28 @@ BMS 858,Host-Pathogen Interactions
 BMS 860,Stem Cell Biology
 BMS 865,Model Organisms
 BMS 870,Neurobiology
+BP 8101,Stats for the Health Sciences
+BP 8103,Fndmntls of Radiation Physics
+BP 8104,Radiation Therapy
+BP 8105,Comp Modeling in Biomed Phys
+BP 8107,Rad Protection and Dosimetry
+BP 8108,Special Topics I
+BP 8109,Special Topics II
+BP 8110,Biomedical Ultrasound
+BP 8112,Radiobiology
+BP 8114,Anatomy and Physiology for Med. Phys
+BP 8115,Medical Imaging
+BP 8116,Many-Body Theory
+BP 8117,Dynamical Systems
+BP 8118,Complex Networks & Applications
+BP 8119,Bioclinical Optics and Biophotonics
+BP 8201,Master’s Seminar I
+BP 8202,Master’s Seminar II
+BP 9101,Science Communication
+BP 9201,Doctoral Seminar I
+BP 9202,Doctoral Seminar II
+BP 9203,Doctoral Seminar III
+BP 9204,Doctoral Seminar IV
 BPM 101,Modern Music Fundamentals I
 BPM 102,Modern Music Fundamentals II
 BPM 183,"Rhythm, Beat and Groove"
@@ -341,6 +489,119 @@ BUS 777,Business Research Methods
 BUS 800,Strategic Management
 BUS 850,Strategy Development in Uncertain Times
 CAF 199,Communication Skills
+CC 8209,Media and Environment in the Digital Age
+CC 8211,(CMCT 6133 3.0) History of Things
+CC 8213,(CMCT 6132 3.0) Space and Cinema
+CC 8310,(CMCT 6326 3.0) World Politics and Popular Culture
+CC 8401,(CMCT6527 3.0) Accelerating Technicity
+CC 8700,Intro. to Theories of Commun. & Culture
+CC 8701,Understanding Commun. Technologies
+CC 8702,(CMCT 6325 3.0) Labour in Communication and Culture
+CC 8703,(CMCT 6539 3.0) Tech Mediations in Visual Culture
+CC 8822,(CMCT 6112 3.0) Performing Arts in the City
+CC 8826,(CMCT 6321 3.0) The Post-Human Cond’n.: Theory & Politics
+CC 8828,"(CMCT 6111 3.0) Philosophy, Culture & Values"
+CC 8829,(CMCT 6126 3.0) Modern Lit Circ: Cult’l Appr
+CC 8832,(CMCT 6523 3.0) Communication and the Sociotechnical
+CC 8833,(CMCT 6123 3.0) Cultures of Sexuality and Gender
+CC 8834,(CMCT 6127 3.0) Images of Animals
+CC 8836,(CMCT6135 3.0) Selected Topics in Media and Culture
+CC 8837,(CMCT 6136 3.0) Asian Studies: Critical Perspectives
+CC 8838,(CMCT 6137 3.0) Postcoloniality
+CC 8839,(CMCT 6119 3.0) Sound Studies
+CC 8840,(CMCT 6314 3.0) Media Democracy
+CC 8841,(CMCT 6318 3.0) Owning Culture
+CC 8844,(CMCT 6340 3.0) Managing the Broadcast and Digital Worlds
+CC 8847,(CMCT 6319 3.0) Global Media
+CC 8848,"(CMCT 6322 3.0) Armed Conflict, Peace and the Media"
+CC 8849,(CMCT 6335 3.0) Selected Topics in Politics and Policy
+CC 8850,(CMCT6336 3.0) Politics of Aesthetics
+CC 8860,(CMCT 6537 3.0) Digital Games and Learning
+CC 8861,(CMCT 6538 3.0) Bodies in Technology
+CC 8862,(CMCT6508 3.0) Future Cinema II: Applied Theory
+CC 8863,(CMCT6526 3.0) Media History: Concepts and Case Studies
+CC 8902,(CMCT 6002 3.0) Research Methodologies
+CC 8905,(CMCT 6005 3.0) MA Research Specialization and Practice
+CC 8906,(CMCT 6004 3.0) CC: An Interdisciplinary Approach
+CC 8920,(CMCT 6100 3.0) Theoretical Approaches to Media & Culture
+CC 8921,(CMCT 6110 3.0) Visual Culture
+CC 8922,(CMCT 6101 3.0) Issues in Cultural Studies
+CC 8924,"(CMCT 6095 3.0) Marxism, Culture and Film"
+CC 8925,(CMCT 6104 3.0) Reading Television
+CC 8927,(CMCT 6096 3.0) Reading Film
+CC 8930,(CMCT 6105 3.0) Culture and Values in Popular Media
+CC 8931,(CMCT 6106 3.0) Popular Music Studies
+CC 8932,"(CMCT 6114 3.0) Communication, Culture and the City"
+CC 8934,(CMCT 6113 3.0) Contemporary Topics in Social Theory
+CC 8935,(CMCT 6121 3.0) The Critique of Everyday Culture
+CC 8940,(CMCT 6300 3.0) The Political Economy of Culture & Communication
+CC 8941,(CMCT 6301 3.0) Issues in Communication & Cultural Policy
+CC 8947,(CMCT 6306 3.0) Cultural Policy
+CC 8949,(CMCT 5303 3.0) The Communications Industry
+CC 8950,(CMCT 5304 3.0) Current Issues in Telecommunications
+CC 8952,(CMCT 6310 3.0) Political Economy of Media: Tech/Politics/Global
+CC 8953,(CMCT 6308 3.0) The Politics of Intellectual Property
+CC 8954,(CMCT 5307 3.0) New Social Movements
+CC 8959,(CMCT 6309 3.0) Selected Topics in Politics and Policy
+CC 8960,(CMCT 6500 3.0) Advanced Communication Technology
+CC 8962,(CMCT 6503 3.0) Language & Narrative in Film/Video/Multimedia
+CC 8963,(CMCT 6504 3.0) Social and Cultural Implications of New Media
+CC 8966,(CMCT 6516 3.0) Activist Video Making
+CC 8967,(CMCT 5501 3.0) Contemporary Theory in the Visual Arts
+CC 8969,(CMCT 5503 3.0) Media Ethics
+CC 8975,(CMCT 6511 3.0) Race and Gender in Digital Technology
+CC 8979,(CMCT 6509 3.0) Selected Topics in Technology and Communication
+CC 8982,(CMCT 6118 3.0) The Body and the Culture of Modernity
+CC 8983,(CMCT 6117 3.0) The Culture of the Avant-garde
+CC 8984,(CMCT 6519 3.0) A History of News
+CC 8985,(CMCT 6515 3.0) Photographic Vision/Practice
+CC 8986,(CMCT 6507 3.0) Future Cinema
+CC 8987,(CMCT 6535 3.0) Selected Topics in Technology in Practice
+CC 8988,"(CMCT 6524 3.0) Design, Theory and Criticism"
+CC 8989,"(CMCT 6525 3.0) Design Issues, Critical Making"
+CC 8990,(CMCT 6911 3.0) Directed Readings in Communication and Culture A
+CC 8991,(CMCT 6902 3.0) Directed Research in Communication and Culture
+CC 8992,(CMCT 6903 3.0) Directed Group Study in Communication and Culture
+CC 8993,(CMCT 6909 3.0) Field Placements
+CC 8994,(CMCT 6911 3.0) Directed Readings in Communication and Culture B
+CC 9900,(CMCT 7200 3.0) Advanced Research Methodologies
+CC 9901,(CMCT 6922 3.0) Selected Topics in Research Methods
+CC 9904,(CMCT 7000 3.0) Perspectives in Communication & Cultural Studies
+CC 9906,(CMCT 7005 3.0) PhD Field Seminar: Disciplinary Practices
+CC 9921,"(CMCT 7500 3.0) Technology, Communication and Culture"
+CC 9922,(CMCT 7125 3.0) Cinema and Media: Key Concepts
+CC 9990,(CMCT 7011 3.0) Directed Readings A
+CC 9991,(CMCT 7012 3.0) Directed Readings B
+CC 9992,(CMCT 7002 3.0) Directed Research
+CC 9993,(CMCT 7003 3.0) Directed Group Study
+CE 8100,Directed Studies in Chemical Engineering (MASc)
+CE 8102,Seminars in Chemical Engineering
+CE 8140,Statistics for Engineering
+CE 8141,Research Methods and Comms.
+CE 8201,Modelling & Simulation in Chemical Eng.
+CE 8202,Advanced Process Control
+CE 8203,Applied Optimal Control
+CE 8210,Process & Engineering Optimization
+CE 8213,Advanced Numerical Methods
+CE 8214,Optimization in Chemical Engineering
+CE 8301,Advanced Transport Phenomena
+CE 8303,Advanced Fluid Dynamics
+CE 8304,Rheology
+CE 8331,Membrane Technology
+CE 8402,Applied Thermodynamics
+CE 8403,Advanced Reactor Engineering
+CE 8410,Electrochemical Engineering
+CE 8501,Polymer Science and Engineering
+CE 8510,Plastic Technology
+CE 8603,Advances in Biomaterials
+CE 8604,Advances in Porous Materials
+CE 8606,Advanced Topics in Tissue Engineering
+CE 8610,Artificial Intelligence in Chem Eng
+CE 8703,Adv. Water Treatment Technologies
+CE 8710,Air Pollution and Control
+CE 8711,Environmental Nanotechnology
+CE 8802,Wastes from Food Processing
+CE 9100,Directed St in Chemical Engineering (PhD)
 CEN 100,Introduction to Engineering
 CEN 199,Writing Skills
 CEN 699,Research Placement
@@ -548,6 +809,27 @@ CMN 480,Applied Research Methods I
 CMN 490,Professional Communication Capstone
 CMN 600,"Science, Communication and Society"
 CMN 601,Visual Communication: A Critical Approach
+CN 8001,Project/Case Study
+CN 8002,Directed Studies
+CN 8003,Selected Topics in Computer Networks
+CN 8810,Introduction to Computer Networks
+CN 8811,Multimedia Processing and Digital Communication
+CN 8812,LAN and WAN Switching
+CN 8813,IP Protocols
+CN 8814,Network Mathematics and Simulations
+CN 8815,Network Architectures
+CN 8816,Network Security
+CN 8817,Wireless Networks
+CN 8819,Multimedia Networks
+CN 8822,Network Operating Systems
+CN 8824,Server Networks
+CN 8825,Network Design
+CN 8826,Storage Networking
+CN 8827,Date Center Computing
+CN 8828,Cloud Computing
+CN 8831,Advanced Topics in Network Security
+CN 8841,Content-Aware Networking
+CN 8861,Network Management and Analytics
 COE 318,Software Systems
 COE 328,Digital Systems
 COE 428,Engineering Algorithms and Data Structures
@@ -568,6 +850,40 @@ COE 848,Fundamentals of Data Engineering
 COE 865,Advanced Computer Networks
 COE 891,Software Testing and Quality Assurance
 COE 892,Distributed and Cloud Computing
+CP 8101,Research Methods
+CP 8201,Advanced Algorithms
+CP 8202,Advanced Software Engineering
+CP 8203,Advanced Database Systems
+CP 8204,Advanced Programming Languages
+CP 8205,Advanced Human-Computer Interaction
+CP 8206,Soft Computing and Machine Intelligence
+CP 8210,Topics in Data Science
+CP 8301,Secure Computing
+CP 8302,Software Metrics
+CP 8305,Knowledge Discovery
+CP 8307,Introduction to Computer Vision
+CP 8308,Visualization
+CP 8310,Directed Studies: Master’s
+CP 8312,Directed Studies: Doctoral
+CP 8314,Advanced Artificial Intelligence
+CP 8317,Performance Evaluation
+CP 8318,Machine Learning
+CP 8319,Reinforcement Learning
+CP 8320,Program Analysis for Cyber Security
+CP 8321,Introduction to Deep Learning
+CP 8322,Deep Learning in Computer Vision
+CP 8323,Advanced Natural Language Processing
+CP 8324,Computational Geometry
+CP 8325,Digital Image Processing
+CP 8326,Heuristic Search
+CP 8327,Model-Driven Engineering
+CP 8328,Theory of Computation
+CP 8335,Special Topics: Master’s
+CP 8336,Special Topics: Doctoral
+CP 8337,Directed Studies: Research Methodologies
+CP 8338,Quantum Computing and Soft Eng
+CP 8339,Recommender Systems
+CP 9101,Method of Instruction
 CPS 101,Introduction to App Development
 CPS 106,Introduction to Multimedia Computation
 CPS 109,Computer Science I
@@ -637,6 +953,22 @@ CPS 853,Creating Big Data Systems
 CPS 865,Model-Driven Software Engineering
 CPS 870,Applied Natural Language Processing
 CPS 888,Software Engineering
+CR 8001,Criminology and Social Justice Seminar
+CR 8002,Critical Engagement
+CR 8003,Quantitative Research Methods
+CR 8004,Qualitative Research Methods
+CR 8100,Field Placement
+CR 8101,Justice Policy
+CR 8102,Social and Criminal Justice
+CR 8103,Graduate Special Topics Seminar
+CR 8104,Practitioners Seminar
+CR 8105,Directed Studies
+CR 8201,Historical Criminology
+CR 8202,Crime and Technology
+CR 8203,Immigration and Crime
+CR 8204,Security Threats
+CR 8205,Colonial Abolition
+CR 8206,Criminalization of Black Women’s Dissent
 CRB 100,Introduction to the Caribbean
 CRB 500,Families in the Caribbean
 CRB 501,Racism and Caribbean Peoples in Canada
@@ -723,6 +1055,30 @@ CRM 406,Seminar in Criminal Justice
 CRM 500,Drug Criminalization and Control
 CRM 515,Gendering Justice
 CRM 601,Violence in Society
+CS 8901,Research Design for Early Childhood Studies
+CS 8902,Pedagogy and Curriculum
+CS 8903,Children Families Communities
+CS 8904,Theoretical Frameworks for Childhood Studies
+CS 8922,Leadership-Educational Change
+CS 8923,Social Justice and Childhood
+CS 8924,Inclusion: Issues in Assessment
+CS 8926,Risk and Resilience
+CS 8928,Transformative Literacy
+CS 8929,Minority-Language Children
+CS 8930,Social Research with Children
+CS 8931,Children and Canadian Policies
+CS 8932,Children and Play
+CS 8933,Directed Studies in ECS
+CS 8934,Special Topics in ECS
+CS 8935,Program Evaluation
+CS 8936,Children’s Rights
+CS 8937,Queering Education
+CS 8938,Cross-cultural Development
+CS 8939,Re-conceptualizing ECEC
+CS 8940,Indigenous Early Learning
+CS 8941,Internship
+CS 8942,Children’s Health
+CS 8943,Eco Curric Pedagogy and Research
 CSE 100,Wicked Problems and Creative Intervention
 CSE 200,Creative Strategic Foresight
 CSE 201,Social Justice in Design
@@ -730,6 +1086,58 @@ CSE 300,Creative Global Masterclass
 CSE 310,International Context
 CSE 400,Special Projects Placement
 CSE 410,Creative Capstone Enrichment
+CV 8010,Master’s Research Seminar
+CV 8020,PhD Research Seminar
+CV 8100,Directed Studies in Engineering
+CV 8102,Advanced Construction Management
+CV 8105,Construction Administration and Management
+CV 8106,Advances in Concrete Materials
+CV 8107,Special Topics: Civil
+CV 8110,Infrastructure Asset Management
+CV 8200,Processes for Water Pollution Control
+CV 8202,Surface Water Pollution Analysis
+CV 8204,Soil Remediation
+CV 8205,Special Topics in Environmental Eng.
+CV 8207,Waste Management
+CV 8208,Hydroinformatics
+CV 8209,Bioenergy and Biofuels
+CV 8210,Environmental Impact Analysis
+CV 8211,Urban Water Systems
+CV 8300,Solid Mechanics
+CV 8301,Appl.of Finite Element Meth.in Struct.Eng.
+CV 8302,Dynamics of Structures
+CV 8303,Renovation/Repair of Existing Structures
+CV 8304,High Performance Concrete Structures
+CV 8306,Durability of Structures
+CV 8307,Adv. Reinforced Concrete Design
+CV 8308,Bridge Design and Construction
+CV 8309,Special Topics in Structural Engineering
+CV 8311,Risk and Reliability for Eng
+CV 8312,Advanced Composite Structural Systems
+CV 8313,Prestressed Concrete
+CV 8317,Earthquake Engineering & Seismic Design
+CV 8318,Wind Engineering
+CV 8400,Road Safety
+CV 8405,Pavement Design and Management
+CV 8406,Advanced Highway Geometric Design
+CV 8407,Special Topics in Transportation
+CV 8409,Urban Transport Systems
+CV 8410,Travel Demand Analysis
+CV 8411,Non-Highway Transportation Systems
+CV 8412,Traffic Engineering Analytics
+CV 8500,Satellite Positioning
+CV 8501,Adv Geospatial Info Systems
+CV 8502,Digital Stereo Image Processing
+CV 8503,Geospatial Modeling & Visualization
+CV 8504,Estimation and Data Series Analysis
+CV 8505,GIS for Civil Engineering
+CV 8506,Industrial Metrology
+CV 8507,Satellite Remote Sensing of Urban Areas
+CV 8508,Special Topics: Geomatics
+CV 8601,Advanced Foundation Design
+CV 8602,Mechanized Urban Tunneling
+CV 8603,Modelling of Glacial Deposits
+CV 8604,Geotechnical Eng of Embankment Dams
 CVL 207,Graphics
 CVL 300,Environmental Science and Impact Assess
 CVL 312,Computer Aided Structural Analysis
@@ -772,6 +1180,20 @@ CVL 910,Transportation Planning
 CVL 913,Water Supply Engineering
 CVL 914,Pavement Materials and Design
 CVL 920,Water and Wastewater Treatment Engineering
+CY 8000,Child and Youth Care Internship
+CY 8001,Child and Youth Care Theory
+CY 8002,CYC Research Methods
+CY 8003,CYC Adv. Therapeutic Practice
+CY 8004,CYC Management and Policy Dev
+CY 8005,International CYC Practice
+CY 8006,Supervision in CYC Practice
+CY 8007,Online Relational CYC Practice
+CY 8008,Social Innovation in CYC
+CY 8009,Children’s Rights in Practice
+CY 8010,Directed Studies in CYC
+CY 8011,Critical Ethical Practice
+CY 8012,Therapeutic Practice Internship
+CY 8013,Power & Resistance in Child & Youth Care
 CYC 101,Intro to Child and Youth Care
 CYC 102,Ready for Practice
 CYC 110,Professional Issues and Communication
@@ -842,6 +1264,67 @@ CYS 731,Malware Analysis
 CYS 741,Digital Forensics
 CYS 790,Operating Systems Hardening
 CYS 800,Cyber Clinic
+DG 8001,Foundations of Digital Media
+DG 8002,Digital Media Environments
+DG 8003,Interaction Design Digital Media
+DG 8004,Digital Media Entrepreneurship
+DG 8005,Interpersonal Communication
+DG 8008,Business and Mgnt. in Digital Media Industry
+DG 8009,Directed Studies
+DG 8010,Selected Topics in Digital Media
+DG 8011,Collaborative Workshop & Research Design
+DG 8012,MRP in Digital Media
+DG 8111,Digital Publishing
+DG 8112,Physical Computing
+DG 8113,Field Placement
+DG 8114,Human-Robot Interaction
+DG 8115,Themed Entertainment Design and Technology
+DG 8116,Zone Learning Project I
+DG 8117,Introduction to Game Design
+DG 8118,User Experience Design
+DG 8119,"AR/VR in Practice, Immersive Realities"
+DG 8120,Intro to Tangible Media
+DG 8301,Funding New Ventures
+DG 8302,Creating a Business Plan
+DG 8306,Digital Project Lab
+DI 8010,Doctoral Colloquium
+DI 8011,Qualitative Research Methods
+DI 8012,Practice-based Research Methods
+DI 8013,Directed Reading
+DI 8110,Directed Study
+DI 8111,Internship
+DI 8112,AI-Driven Media Innovation
+DM 8102,Documentary Media Theory
+DM 8103,Topics in Documentary Media Theory
+DM 8213,Special Topics in Documentary Media
+DM 8215,Documentary Media Practice
+DM 8216,Topics in Documentary Media Practice
+DM 8235,Works in Progress Seminar I
+DM 8236,Works in Progress Seminar II
+DM 8301,Advanced Topics in Documentary Media
+DM 8302,The Culture of Avant-Garde: Modernity's Discontents
+DM 8303,History and Historiography: Critical Studies in the Visual Arts
+DM 8305,"Databases, Archives and the Virtual Experience of Art"
+DM 8307,"Mirror, Prosthesis, Storage Device: Representational Media and Epistemologies"
+DM 8309,Directed Studies: Advanced Theory
+DM 8310,Directed Studies: Communication and Design
+DM 8905,Professional Perspectives in Documentary
+DS 8001,Design of Algorithms and Programming for Massive Data
+DS 8002,Machine Learning
+DS 8003,Management of Big Data and Big Data Tools
+DS 8004,Data Mining and Prescriptive Analytics
+DS 8005,"Soft Skills, Communication and Ethics"
+DS 8006,Social Media Analytics
+DS 8007,Advanced Data Visualization
+DS 8008,NLP (Text Mining)
+DS 8009,Special Topics in Data Science and Analytics
+DS 8010,Interactive Learning in Decision Process
+DS 8011,Bayesian Statistics and Machine Learning
+DS 8012,Research Skills
+DS 8013,Deep Learning
+DS 8014,Graph Mining
+DS 8015,Machine Learning Non Data Science Student
+DS 8016,Directed Studies
 DST 300,Whose Lives Matter?
 DST 500,A History of Madness
 DST 501,Rethinking Disability
@@ -921,9 +1404,137 @@ ECN 815,Advanced Macroeconomics
 ECN 820,Thesis
 ECN 900,Internship
 ECN 910,Internship
+EE 8010,Master’s Research Seminar in Electrical and Computer Engineering
+EE 8102,Statistical Inference
+EE 8103,Random Processes
+EE 8104,Adaptive Signal Processing
+EE 8105,Digital Signal Processing I
+EE 8107,Digital Communications
+EE 8108,Multimedia Processing and Communications
+EE 8109,Wireless Communications I
+EE 8111,Digital Signal Processing II
+EE 8114,Optical Communications and Networks
+EE 8121,Wireless Networks
+EE 8122,Opto-Electronic Devices
+EE 8123,Radio Frequency Circuits and Systems
+EE 8124,5G Wireless Communications and IoT
+EE 8202,Digital Image Processing I
+EE 8204,Neural Networks
+EE 8205,Embedded Computer Systems
+EE 8208,Architectural Synthesis & Design of Digital Systems
+EE 8209,Intelligent Systems
+EE 8212,Digital Image Processing II
+EE 8213,Computer Network Security
+EE 8214,Computer Systems Modeling
+EE 8215,Human Computer Interaction
+EE 8216,Computer Networks
+EE 8217,Reconfigurable Computing Systems
+EE 8218,Parallel Computing
+EE 8219,Arch of Field-Programmable Gate Arrays
+EE 8220,Advanced Digital Filters
+EE 8221,Systems-on-Chip Design
+EE 8222,Advanced Data Engineering
+EE 8223,Deep Learning
+EE 8225,IoT Analytics
+EE 8226,Sustainability Engineering
+EE 8227,Secure Machine Learning
+EE 8228,Neural Information Processing and Retrieval
+EE 8229,Distributed and Cloud Computing
+EE 8230,Machine Learning for Engineers
+EE 8301,Linear Systems and Modern Control Theory
+EE 8401,Computer Methods in Power System Analysis
+EE 8403,Advanced Topics in Power Systems
+EE 8405,Power System Stability and Control
+EE 8407,Power Converter Systems
+EE 8408,Switched-Mode Power Supplies
+EE 8409,Electromagnetic Theory
+EE 8410,Advanced Power Electronics
+EE 8416,Modeling and Control of Power Electronics
+EE 8417,Vector Control of Rotating Machines
+EE 8418,Antenna Theory and Design
+EE 8419,Integration of DER
+EE 8420,Microwave Engineering
+EE 8502,CMOS Analog Integrated Circuits
+EE 8503,VLSI Circuits and Systems for Communications
+EE 8504,Adv VLSI/FPGA Sys Design & Opt Alg
+EE 8505,Digital Systems Testing
+EE 8506,Digital CMOS VLSI Integrated Circuits
+EE 8507,CMOS Mixed-Signal Circuits and Systems
+EE 8601,Directed Studies in Electrical Engineering
+EE 8603,Selected Topics in Computer Engineering I
+EE 8604,Selected Topics in Electrical Engineering I
+EE 8605,Selected Topics in Computer Science I
+EE 8606,Selected Topics in Biomedical Engineering I
+EE 8607,Selected Topics in Computer Engineering II
+EE 8608,Selected Topics in Electrical Engineering II
+EE 8610,Selected Topics in Biomedical Engineering II
+EE 8901,Smart Grids
+EE 8902,Demand Management and Conservation
+EE 8903,Energy Storage and Use
+EE 8904,Electricity Markets
+EE 8905,Diploma Project
+EE 9010,PhD Research Seminar in Electrical and Computer Engineering
 EES 508,Digital Systems
 EES 512,Electric Circuits
 EES 612,Electric Machines and Actuators
+EF 8100,Mathematics and Statistics Review
+EF 8901,Microeconomics
+EF 8902,Macroeconomics
+EF 8903,Applied Econometrics
+EF 8904,Financial Theory
+EF 8911,International Finance
+EF 8913,Empirical Topics in International Finance
+EF 8914,Financial Econometrics
+EF 8931,"Int’l Trade Theory, Policy"
+EF 8932,Int’l Trade - Imperfect Comp
+EF 8933,Empirical Topics Int’l Trade
+EF 8934,Global Inst and Int’l Economy
+EF 8935,Law/Reg – Int’l Trade and Invest
+EF 8936,Public Economics
+EF 8937,Labour Economics
+EF 8938,Development Microeconomics
+EF 8939,Topics in Econometrics
+EF 8940,Environmental Economics
+EF 8941,Topics in Dev Economics
+EF 8942,Industrial Organization
+EF 8943,Monetary Economics
+EF 8944,Panel Data and NL Model Analysis
+EF 8945,Nonparametric Data Analysis
+EF 8946,Game Theory
+EF 9100,Economics PhD Seminar
+EF 9901,Advanced Microeconomics I
+EF 9902,Advanced Macroeconomics I
+EF 9903,Advanced Econometrics I
+EF 9904,Mathematical Economics
+EF 9905,Advanced Topics in Int’l Trade I
+EF 9906,Advanced Topics in International Finance
+EF 9907,Advanced Topics in Game Theory
+EF 9908,Advanced Topics in Macroeconomics
+EF 9909,Advanced Topics in Econometrics
+EF 9910,Advanced Topics in Int’l Trade II
+EF 9911,Advanced Topics in Labour Economics
+EF 9912,Directed Studies in Economics
+EF 9913,Primer in Mathematical Economics
+EF 9914,Advanced Topics in Financial Econometrics
+EF 9921,Advanced Microeconomics II
+EF 9922,Advanced Macroeconomics II
+EF 9923,Advanced Econometrics II
+EF 9924,Advanced Topics in Microeconomics
+EF 9936,Advanced Topics in Public Economics
+EF 9941,Advanced Topics in Development Economics
+EF 9943,Advanced Topics in Monetary Economics
+EF 9944,Advanced Topics in Environmental Economics
+EI 8001,Healthcare and Medtech Innovation
+EI 8002,Energy Innovation & Entrepreneurship
+EI 8003,Sustainable Entrepreneurship
+EI 8004,Finding & Validating Bus Opp New Venture
+EI 8005,Market Dev & Fin Plan for Start-Up
+EI 8006,New Venture Business Strategy & Plan
+EI 8007,Lean Start Up Cust. Disc. Practicum
+EI 8008,Lean Start Up Cust. Validation Practicum
+EI 8009,Lean Start Up Cust. Acquisition Practicum
+EI 8010,Startup Feasibility Project
+EI 8011,The Commercialization Project
 EID 100,Digital Skills and Innovation
 EIE 201,Start-up of Technology Ventures
 EIE 301,Practicum I: New Venture Identification
@@ -1114,6 +1725,36 @@ ENT 726,Creating a Business Plan
 ENT 727,Applied Research in Entrepreneurship
 ENT 777,"Intrapreneurship, Spinouts and Innovation"
 ENT 801,Entrepreneurial Career and Life Design
+ES 8801,Facility Siting & Env. Risk Assessment
+ES 8901,Chem and Biological Pathways
+ES 8907,Wastewater Engineering
+ES 8909,Environmental Biotechnology
+ES 8910,Energy and the Environment
+ES 8911,Ecotoxicology
+ES 8912,Applied Ecology
+ES 8913,Special Topics: Env Applied Science
+ES 8914,Principles of Hydrology
+ES 8920,Environmental Policy and Mgmt
+ES 8921,Environmental Law
+ES 8922,GIS for Environmental Mgmt
+ES 8923,Environmental Assessment
+ES 8926,Environmental Economics
+ES 8927,Risk Assessment in Environmental Mgmt
+ES 8928,Special Topics: Environmental Management
+ES 8929,Responding to Climate Change
+ES 8930,Seminar: Env Appl Sci and Mgt
+ES 8931,Management Fundamentals for Environmental Professionals
+ES 8932,Sustainable Transportation
+ES 8950,"Indepdt Study Env Sci Mgmt, Masters"
+ES 8951,International Environmental Field Research
+ES 8953,Climate Change and Food Systems
+ES 8954,Power & Equity in Env. Practice
+ES 8955,Environmental Forensics
+ES 8956,Sustainable Product Design
+ES 8957,Anti-Colonial Research Methodologies
+ES 9001,Adv Studies in Env Policy Mgmt
+ES 9002,Research Methods: Env App Sc and Mgt
+ES 9950,"Independent Study Envir Sci and Mgmt, PhD"
 EUS 102,Environment and Sustainability
 EUS 180,Global Water Issues
 EUS 202,Sustaining the City's Environments
@@ -1408,6 +2049,29 @@ FRE 901,Francophone Women Writers
 FRE 903,The Francophone Short Story
 FRS 502,Feminism and French Literature
 FRS 602,French Caribbean Literature and Culture
+FS 8000,Graduate Seminar
+FS 8001,Research Methods
+FS 8002,Theory/History Seminar I
+FS 8003,Theory/History Seminar II
+FS 8004,Studio Workshop I
+FS 8006,Internship
+FS 8101,Digital Studio
+FS 8102,Fashion Entrepreneurship
+FS 8103,Globalization and Fashion
+FS 8104,Interactive Media
+FS 8105,Sustainable Fashion and Design
+FS 8106,Fashion and Race
+FS 8107,The Fashioned Body
+FS 8108,Fashion and Popular Culture
+FS 8109,Art in Fashion
+FS 8110,Critical Diversity in Fashion
+FS 8111,Special Topics Fashion Studies
+FS 8112,Directed Studies in Fashion
+FS 8113,Avant-Garde Fashion
+FS 8114,Critical Craft Studio
+FS 8202,Creativity in Design
+FS 8203,Curation and Exhibition
+FS 8205,Human Centered Design
 FSN 101,Discovering Textiles
 FSN 105,Fashion Systems I
 FSN 120,Fashion Design I
@@ -1987,6 +2651,30 @@ IRT 211,Technology II
 IRT 301,Technology III
 IRT 401,Technology IV
 IRT 501,Technology V
+IS 8100,Seminar and Field Placement
+IS 8900,Theories of Immigration
+IS 8901,The Canadian Immigration Experience
+IS 8902,The Settlement Experience in Canada
+IS 8903,"Imm Law, Policies, Politics, & Practices"
+IS 8904,Research Meth. in Imm. & Sett. Studies
+IS 8921,Equity for Newcomers: Schools
+IS 8922,Changing Multicultural Mosaic of the GTA
+IS 8923,Immigrants’ Voices in Canadian Literature
+IS 8924,The Economics of Immigration
+IS 8925,Global Migration & Population Movements
+IS 8926,"Women, Immigration, and Settlement"
+IS 8927,Imm. Families & Intergenerational Relations
+IS 8928,Law Enforcement in Canada’s Imm. System
+IS 8929,Issues of Aging in Settlement
+IS 8930,Race and Racialization
+IS 8931,Refugee Issues
+IS 8932,Immigration and Health
+IS 8934,Multicultural Cities-Planning Policy
+IS 8935,Migration and Language
+IS 8936,Migration and Identities
+IS 8937,Directed Study
+IS 8938,Western Muslims and Liberalism
+IS 8939,Special Topics Immigration and Settlement
 ITM 100,Foundations of Information Systems
 ITM 102,Business Information Systems
 ITM 107,Mathematics for Business Technology Mgt
@@ -2030,6 +2718,44 @@ ITM 825,Enterprise Information Security
 ITM 830,Blockchain in the Enterprise
 ITM 835,Cyber Risk and Threat Management
 ITM 900,Capstone Project
+JN 8101,Covering the City
+JN 8102,Internship
+JN 8103,Reporting and Data Methods
+JN 8104,Urban Politics and Society for Journalists
+JN 8106,The History of News
+JN 8107,Law and Ethics for Journalists
+JN 8108,Journalism Innovation
+JN 8109,Directed Studies
+JN 8111,Essential Editing
+JN 8201,Producing the News
+JN 8202,Digital Journalism Studio
+JN 8203,Narrative Journalism
+JN 8301,Journalism Masthead- News
+JN 8303,Journalism Masthead- Narrative
+JN 8310,Journalism Masthead
+JN 8401,Television Documentary
+JN 8402,Adv Rsrch Mthds: Invst Techniq
+JN 8403,Business Journalism
+JN 8404,International Journalism
+JN 8405,Health and Science Journalism
+JN 8406,Visions of Literary Journalism
+JN 8407,Radio Documentary
+JN 8408,Journalism Masthead – Narrative II
+JN 8409,Journ & the Political Arena
+JN 8410,Justice and the Courts
+JN 8411,Photojournalism
+JN 8412,Podcasting
+JN 8413,Critical and Opinion Writing
+JN 8414,Journalism and the Arts
+JN 8415,Data Journalism
+JN 8416,Reporting Religion
+JN 8420,Special Topics: Journalism
+JN 8421,Reporting on Indigenous Issues
+JN 8422,Queer Media
+JN 8423,Reporting on Race
+JN 8501,MRP I: Story Development
+JN 8502,MRP II: Storytelling Seminar
+JN 8503,MRP III: Branding Seminar
 JRN 103,Introduction to Journalism
 JRN 104,Intro to Journalism Tools and Techniques
 JRN 105,Multimedia News Reporting
@@ -2130,10 +2856,134 @@ LIR 400,Ethnographic Practices
 LIR 800,Topics in Intercultural Relations
 LIR 901,Directed Readings (French)
 LIR 902,Directed Readings (Spanish)
+LM 8901,Foundations
+LM 8902,Practicum
+LM 8910,Digital Publishing
+LM 8911,Literary Research Methods
+LM 8912,Modernity as a Public Event
+LM 8913,Writing as a Social Act
+LM 8914,Writing Scholarly Papers
+LM 8915,Writing Fiction
+LM 8916,Writing Literary Non-Fiction
+LM 8931,"Science, Literature, and Art"
+LM 8932,Interfaces: Open Topic
+LM 8933,Literary Theories
+LM 8934,Studies in 18thC Literature and Culture
+LM 8935,Rise of Children’s Literature
+LM 8936,"Genders, Sexualities, Humans"
+LM 8937,Modernisms
+LM 8938,Modernism and Auto/Biography
+LM 8939,Studies in 19thC Literature and Culture
+LM 8940,Modernity and Identity
+LM 8941,Modernity’s Others
+LM 8942,Modernity and the Visual: Image and Text
+LM 8943,New Directions: Open Topic
+LM 8944,Diasporic Modernities
+LM 8945,Politics and American Writing
+LM 8946,Psychoanalysis and Literature
 LNG 111,Language and Identity
 LNG 112,Spoken and Written Language
 LNG 113,Language and Public Life
 LNG 121,Language and Society
+MB 8002,Quan Mthds for Bus
+MB 8004,Accounting
+MB 8005,Finance
+MB 8006,Economics
+MB 8007,Principles of Management
+MB 8010,Strategy in a Disruptive Marketplace
+MB 8011,Leading for Performance and Wellbeing
+MB 8012,Managing Customer Value
+MB 8013,Managing Responsibly
+MB 8014,Innovation and Technology Management
+MB 8015,Business Analytics for Managers
+MB 8016,Capstone Project – Consulting Project
+MB 8017,Capstone Project – Entrepreneurial Project
+MB 8018,Capstone Project – International or Canadian Experience
+MB 8019,Financial Management
+MB 8110,Integrating AI: Business Process Management Perspective
+MB 8111,Negotiation and Conflict
+MB 8112,Predictive Analytics for MBAs
+MB 8113,Dynamic Decision Making and Problem Solving
+MB 8114,Organizational Decision Making
+MB 8115,Fundamentals of Data Science for Management
+MB 8116,Acquiring Consulting Skills & Processes
+MB 8117,Project Management
+MB 8118,Brand Management
+MB 8119,Cases in Corporate Finance
+MB 8120,Data Science for MBAs
+MB 8121,Disruptive Digital Transformation
+MB 8122,International Finance
+MB 8123,Professional Sales
+MB 8124,Social Media Analytics
+MB 8125,Developing Your Startup
+MB 8126,Talent Management
+MB 8127,Investment and Portfolio Management
+MB 8128,Starting Your Startup
+MB 8129,Understanding Consultants & Consulting
+MB 8130,Strategic HRM
+MB 8131,Sourcing Digital Services
+MB 8132,Causality and Causal Inference Methods
+MB 8133,Personal Finance
+MB 8134,Mental Health and Wellbeing in the Workplace
+MB 8135,Sport Business Strategy
+MB 8136,Sport Business Marketing
+MB 8137,Pop-up Topics in Management
+MB 8138,Directed Reading
+ME 8100,Advanced Experimental Stress Analysis
+ME 8101,Advanced Engineering Design
+ME 8102,Advanced Fluid Mechanics
+ME 8103,Advanced Human Factors
+ME 8104,Advanced Heat Transmission I
+ME 8105,Advanced Heat Transmission II
+ME 8106,Advanced Mechanics of Solids
+ME 8107,AI for Mechanical Engineers
+ME 8108,Aircraft Turbine Engines
+ME 8109,Casting and Solidification of Materials
+ME 8110,Chaotic Motion
+ME 8112,Computat. Fluid Dynamics & Heat Transfer
+ME 8113,Design for Assembly & Manufacturing
+ME 8114,Energy Management
+ME 8115,Finite Element Method in Engineering
+ME 8116,Flight Dynamics and Control of Aircraft
+ME 8117,Fracture Mechanics
+ME 8118,Information Systems Analysis and Design
+ME 8119,Introduction to Composite Materials
+ME 8120,Introduction to Operations Research
+ME 8121,High Speed Aerodynamics
+ME 8122,Mechanical Behaviour of Eng. Materials
+ME 8123,Mechanical Vibrations
+ME 8124,Multiple Participant/Objective Dec. Making
+ME 8125,Neuro-Fuzzy Systems
+ME 8126,Nonlinear Vibrations
+ME 8127,Optimization Models
+ME 8128,Prob. Models in Operations Research
+ME 8129,Rocket Propulsion
+ME 8130,Robotics
+ME 8131,Simulation of Industrial Systems
+ME 8132,Sequencing and Scheduling
+ME 8133,Space Mechanics
+ME 8135,Directed Studies in Mechanical Eng.
+ME 8136,Advanced Fatigue Fracture Analysis
+ME 8137,Advanced Systems Control
+ME 8138,Computational Dynamics
+ME 8139,"Mech. Engineering: Probability, Stats. & Stochastic Processes"
+ME 8140,Simulation Theory & Methodology
+ME 8141,Transport Phenomena in Porous Media
+ME 8142,Supply Chain Management in Engineering
+ME 8143,Micro and Nano Manufacturing
+ME 8144,Advanced Reliability Modelling
+ME 8145,Microelectronics Packaging Mechanics and Reliability
+ME 8146,Microelectromechanical Systems (MEMS)
+ME 8147,Introduction to Continuum Mechanics
+ME 8148,Environmental Management Systems
+ME 8149,Pollution Prevention
+ME 8150,Introduction to Microfluidics
+ME 8151,Combustion Engineering
+ME 8152,Introduction to Skeletal Tissue
+ME 8201,Design of Algorithms and Programming for Massive Data
+ME 8202,Machine Learning
+ME 8203,Management of Big Data and Big Data Tools
+ME 8204,Data Mining and Prescriptive Analytics
 MEC 110,Energy and the Environment
 MEC 222,Engineering Graphical Communication
 MEC 309,Basic Thermodynamics
@@ -2173,6 +3023,35 @@ MEC 825,Mechanical Design
 MEC 830,Mechatronics Systems Design
 MEC 832,Reliability and Decision Analysis
 MEC 850,Environmental Impact of Thermal Systems
+MG 9101,Management and Organization Theory
+MG 9102,Advanced Research Methods Qualitative
+MG 9103,Advanced Research Methods Quantitative
+MG 9110,PhD Research Seminar 1
+MG 9111,PhD Research Seminar 2
+MG 9112,PhD Research Seminar 3
+MG 9201,Digital Enterprise and Social Media
+MG 9202,Real Estate Studies
+MG 9203,Retail and Consumer Services
+MG 9204,Strategy Innovation and Entrepreneurship
+MG 9205,Directed Readings
+MG 9206,Special Topics: Management
+MG 9207,Readings: Sustainability
+MG 9209,Directed Readings: Finance
+MG 9210,Directed Readings: Law + Ethics
+MG 9211,Directed Readings: HR/OB
+MG 9221,Financial Accounting Research
+MG 9222,Managerial Accounting Research
+MG 9223,Auditing Research
+MG 9224,Taxation Research
+MG 9225,Issues in Accounting Research
+MH 8001,Strategy in the Home and Comm. Care Sector
+MH 8002,Comparative Healthcare Policy and Management
+MH 8003,Management in Home and Community Care
+MH 8004,Performance in Home and Community Care
+MH 8005,Information Technology for Home and Community Care
+MH 8006,Research for Community Care
+MH 8101,Seminar: Solving a Community Care Program
+MH 8102,Teamwork and Leadership in Community Care
 MHK 101,Introductory Kanyen'kéha I
 MHK 201,Introductory Kanyen'kéha II
 MHR 405,Organizational Behaviour
@@ -2213,6 +3092,84 @@ MKT 802,Advanced Market Planning
 MKT 828,Sport Marketing Concepts and Strategy
 MKT 829,International Sport Marketing
 MKT 850,Applied Research Project
+MN 8000,Thesis
+MN 8901,Quantitative Research Methods
+MN 8902,Qualitative Research Methods
+MN 8903,Nature & Development of Nursing Knowledge
+MN 8904,Seminar in Professional Nursing Advancement
+MN 8905,Practicum in Professional Nursing Advancement
+MN 8910,Health & Illness: Theoretical Perspectives
+MN 8911,Population Health & Health Promotion
+MN 8920,Health Policy: A Comparative Analysis
+MN 8921,Leadership in Education
+MN 8930,Advanced Nursing Ethics
+MN 8931,Diversity & Globalization: Urban Health
+MN 8932,Nursing Informatics
+MN 8933,Selected Topics in Nursing
+MN 8934,Interprofessional Health Education
+MN 8935,Theory and Practice of Prgm Plan and Eval
+MN 8936,Advanced Therapeutic Communication: An Inter-professional Perspective
+MN 8950,Major Research Paper
+MN 8951,Integrative Practicum
+MN 8955,Pathophysiology for PHCNP
+MN 8956,"PHCNP Roles, Responsibilities"
+MN 8957,"Adv Hlth Assess, Diagnosis I"
+MN 8958,"Adv Hlth Assess, Diagnosis II"
+MN 8959,Prim Hlth Care Therapeutics I
+MN 8960,Prim Hlth Care Therapeutics II
+MP 8100,Project/MRP Development
+MP 8102,Theories in Popular Media Entertainment
+MP 8103,Media Entrepreneurship and Leadership
+MP 8110,Exponential Potential - Media Innovation
+MP 8111,Social Cultural Implications of New Media
+MP 8112,"Race, Sexuality and Screens"
+MP 8113,Digital Stereoscopic 3D Cinema
+MP 8120,Special Topics: Interdisciplinary
+MP 8885,International Media Producing
+MP 8901,Internship
+MP 8904,Advanced Media Management
+MP 8907,Television Programming
+MP 8908,Business of Producing I
+MP 8909,Business of Producing II
+MP 8910,Production Management
+MP 8912,Social Justice Media
+MP 8913,Media Entrepreneurship
+MP 8915,Legal Issues in Media
+MP 8918,Ethics in Media
+MP 8921,Advanced Audio Theory
+MP 8922,Business Case Studies in Communications
+MP 8924,Canadian Television Studies
+MP 8927,Business of Music I
+MP 8939,Aboriginal Media Art
+MP 8941,Dramatic Writing
+MP 8943,Comedy Writing
+MP 8944,Writing for Animation
+MP 8945,Writing for Factual and Reality Programs
+MP 8956,Children’s Programming
+MP 8957,Documentary Production
+MP 8958,Media Production Lab I
+MP 8959,Media Production Lab II
+MP 8961,2-D and Object Animation
+MP 8964,Emerging Technology for Media Makers
+MP 8972,Television Technical Producing
+MP 8974,Audio Post-Production and Sound Design
+MP 8975,Sound Synthesis
+MP 8979,Radio Production
+MP 8981,Beyond the Radio Format
+MP 8982,"Video Compositing, Special Effects"
+MP 8983,Interactive Storytelling
+MP 8984,Dig Media: Evolving Audiences
+MP 8985,Factual and Entertainment Features
+MP 8986,Digital Project Lab
+MP 8987,Physical Computing
+MP 8988,Editing Specialty
+MP 8989,Media Markets/Entrepreneurship
+MP 8990,Directed Readings
+MP 8991,Directed Study
+MP 8995,Special Topics in Media Production
+MP 8997,Sound Media
+MP 8998,Discoverability and Distribution
+MP 8999,Youth and Media
 MPC 101,Introduction to Compositional Design
 MPC 103,Reframing Art History
 MPC 125,Intro to Time-Based Media
@@ -2284,6 +3241,51 @@ MPS 606,Photography Media Arts: Production VI
 MPS 607,The Expanded Image
 MPS 701,Photography Now
 MPS 801,Professional Creative Practices
+MS 8101,Adv Analytical Chemistry
+MS 8102,Adv Microscopy and Imaging
+MS 8103,Genomics and Proteomics
+MS 8104,Interfacial Phenomena
+MS 8105,Molecular Recognition
+MS 8106,Materials Science
+MS 8107,Molecular Virology
+MS 8108,Advanced Structure Determination
+MS 8109,Directed Studies in Molecular Science
+MS 8110,Advanced Organometallics
+MS 8111,Experimental Design and Statistical Analysis
+MS 8112,Molecular Machines of the Cell
+MS 8113,"Molecular Basis of Pathogen, Host and Env Interactions"
+MS 8114,Glycobiology
+MS 8115,Organic Methodology
+MS 8116,Meta-Analysis for Scientists
+MS 8117,Molecular Ecology
+MS 8201,Master's Seminar 1
+MS 8202,Master's Seminar 2
+MS 9201,PhD Seminar
+MS 9210,Directed Studies Mol Sci PhD
+MT 8212,Innovation and Org Theory
+MT 8213,Technology and Org Strategy
+MT 8216,Global Markets and Tech Trends
+MT 8911,Technical Foundation for Mgrs.
+MT 8912,Mnging for Max Benefit and Effect
+MT 8913,Sec and Prvcy Mgmt Fundamentals
+MT 8914,"Law, Cmplce, Aud and Cert, Comp Crime"
+MT 8916,Advanced Financial Accounting
+MT 8917,Management Accounting
+MT 8918,Advanced Auditing an Assurance
+MT 8919,Advanced Finance
+MT 8920,Accounting Taxation Integration
+MT 8931,Corporate & Nonprofit Governance
+MT 8932,Alternative Perspectives on Finance
+MT 8933,Investing for Impact
+MT 8934,Financing and Assessing Social Impact
+MT 8935,Capstone Project in Finance for Social Innovation
+MT 8940,Fixed Income Securities
+MT 8941,Advanced Portfolio Management
+MT 8942,Advanced Investment Management
+MT 8943,Derivatives
+MT 8944,International Finance
+MT 8945,Executive Leadership for CIOS
+MT 8946,Capstone – MTI for CIOs
 MTE 301,Programming for Mechatronics Engineering
 MTE 401,Analysis of Electric Circuits
 MTE 501,Signals and Systems for Mechatronics Eng
@@ -2429,6 +3431,20 @@ NAE 402,Quality Improvement and Patient Safety
 NAE 403,Patho-therapeutics 2
 NAE 404,Clinical 4 - Tertiary or Acute Care
 NAE 501,Clinical 5: Transition to Practice
+NC 8101,Appraising Scientific Evidence
+NC 8102,Individual Health Behaviour
+NC 8103,Nutrition Communication Strategies
+NC 8104,Dietetic Practice Seminar
+NC 8201,Food and Nutrition Policy
+NC 8205,Directed Studies
+NC 8209,Knowledge Translation
+NC 8210,Directed Studies II
+NC 8300,Population Health Promotion
+NC 8301,Practicum Seminar I
+NC 8302,Practicum Seminar II
+NC 8401,Practicum Unit I
+NC 8402,Practicum Unit II
+NC 8403,Practicum Unit III
 NCL 300,Practicum I
 NCL 400,Practicum II
 NMA 107,Creative Processes - New Media
@@ -2559,6 +3575,16 @@ NUR 350,Mental Health and Addiction
 NUR 361,Family Maternal and Child Health
 NUR 375,Microbiology and Epidemiology
 NUR 810,Concepts in Contemporary Nursing Practice
+OH 8001,Research Methods and Study Design
+OH 8002,Evidence-Based Prevention
+OH 8003,Data Analysis for Research
+OH 8004,Knowledge Synthesis
+OH 8005,Seminar Series I
+OH 8006,Seminar Series II
+OH 8210,Epidemiology for Public Health
+OH 8211,Hazard Assessment
+OH 8212,Special Topics
+OH 8213,Directed Studies
 OHS 208,Occupational Health and Safety Law
 OHS 301,Biological Agents
 OHS 314,Physical Agents
@@ -2587,6 +3613,30 @@ OHS 818,Systems Management II
 OHS 823,Sectoral Applications II
 OHS 833,Fire Safety Management
 OHS 840,OHS Leadership and Ethics
+PA 8100,Public Administration & Governance
+PA 8101,Policy Analysis and Challenges
+PA 8102,The State & the Economy
+PA 8103,Research Methods
+PA 8201,Citizen-Oriented Governance in Canada
+PA 8202,Comparative Public Policy
+PA 8203,Comparative Public Administration
+PA 8204,Intergovernmental Relations
+PA 8205,Provincial Government in Ontario
+PA 8206,Urban Governance
+PA 8207,Public Sector Financial Management
+PA 8208,Public Sector Union-Management Relations
+PA 8209,Changing Boundaries: The Third Sector
+PA 8210,Diversity & Equity in the Public Service
+PA 8211,Topics in Public Administration
+PA 8212,Directed Studies: Public Admin
+PA 8213,Co-op Placement
+PA 8214,Topics in Public Policy
+PA 8215,Global Governance
+PA 8216,Intrnational Devlpmnt Policy and Politics
+PA 8217,Ethics and Communication in Public Policy
+PA 8218,Indigenous Law and Policy in Canada
+PA 8219,Policy Enrichment Seminar
+PA 8220,"Gender, Politics and Policy"
 PAI 103,Cdn Public Admin: Inst and Processes
 PAI 104,Foundations of Indigenous Governance
 PAI 105,"Indigenous Rights, Equity and the State"
@@ -2610,6 +3660,24 @@ PAI 425,Nation to Nation Relationship
 PAT 201,Pathotherapeutics I
 PAT 202,Pathotherapeutics II
 PAT 401,Advanced Pathotherapeutics
+PC 8001,Library Research Colloquium
+PC 8002,"Professional Communication: History, Theory, Practice"
+PC 8004,Internship
+PC 8005,The Virtual Organization
+PC 8006,Visual Communication and Design
+PC 8101,Advanced Speaking and Presentation Technology
+PC 8102,Communication and Legal Issues
+PC 8103,Communication and Technology
+PC 8104,Crisis Communication
+PC 8105,"Proposal Writing, Grant Seeking and Fundraising"
+PC 8106,Special Topics in Professional Communication
+PC 8107,Strategic Media Relations
+PC 8108,Visual Rhetoric in Professional Contexts
+PC 8109,Directed Studies
+PC 8110,Political Communication and Race
+PC 8111,Critical Health Communication
+PC 8112,Storytelling in an Indigenous Context
+PC 8114,Communication and Social Change
 PCS 102,Physics Answers to Everyday Questions
 PCS 106,Physics for the Health Sciences
 PCS 107,The Natural Context
@@ -2652,6 +3720,14 @@ PCS 700,Quantum Mechanics II
 PCS 724,Condensed Matter Physics/Materials
 PCS 800,Dynamical Systems
 PCS 810,Complex Networks and Applications
+PD 9000,Policy Analysis
+PD 9001,Policy Theories and Approaches
+PD 9002,Research Foundations for Policy Studies
+PD 9004,Fdns of Quantitative Research
+PD 9101,Public Policy and Administration
+PD 9102,"Immigration, Settlement and Diaspora Policies"
+PD 9103,Social Policy
+PD 9200,Directed Studies
 PFA 100,Foundations of Voice and Body
 PFA 101,Foundations of Voice and Body II
 PFA 110,Foundations of Scene Study
@@ -2749,6 +3825,34 @@ PFZ 441,Recording as Practice
 PFZ 449,Special Topics: Sound
 PFZ 471,Commercial Theatre
 PFZ 489,Special Topics: Production Innovation
+PH 8001,Area Readings
+PH 8003,Professional Seminar
+PH 8101,Epistemology
+PH 8102,Metaphysics
+PH 8104,Philosophy of Religion
+PH 8105,Philosophy of Language
+PH 8106,Philosophy of Mind
+PH 8107,Human Rights and Justice
+PH 8108,Philosophy of Action
+PH 8109,Moral Philosophy
+PH 8110,Aesthetics
+PH 8111,Social and Political Philosophy
+PH 8112,Feminist Philosophy
+PH 8115,Ancient Philosophy
+PH 8116,Topics in Early Modern Philosophy
+PH 8117,19th Century Philosophy
+PH 8119,Phenomenology and Existentialism
+PH 8121,Recent Continental Philosophy
+PH 8122,Topics in Philosophy
+PH 8123,Major Figures in Philosophy
+PH 8124,Independent Readings
+PH 8125,Critical Theory
+PH 8126,Kant
+PH 8128,Contemporary Political Thought
+PH 8129,Metaethics
+PH 8130,South Asian Philosophy
+PH 8131,Topics in Ancient Philosophy
+PH 8132,Indigenous Philosophy
 PHL 101,Plato and the Roots of Western Philosophy
 PHL 102,What is Philosophy?
 PHL 110,Philosophy of Religion I
@@ -2849,6 +3953,36 @@ PHL 900,Senior Philosophy Seminar
 PHL 910,Senior Philosophy Seminar
 PHL 923,Philosophy of Religion II
 PHL 950,Directed Research Course
+PL 8100,Physical Planning and Design Fundamentals
+PL 8101,Diversity and Inclusive Planning
+PL 8102,Institutional and Legal Context of Planning
+PL 8103,Finance and Local Governance
+PL 8104,Advanced Research Methods and Analysis
+PL 8105,Planning for Sustainability
+PL 8106,Professional Planning Practice and Ethics
+PL 8107,Planning Internship
+PL 8108,Advanced Theories of Planning and Design
+PL 8109,Planning Studio
+PL 8110,Advanced Planning Studio
+PL 8301,Planning and Designing the Creative City
+PL 8302,Landscape Urbanism
+PL 8303,Retrofitting Suburbs
+PL 8304,Housing and Redevelopment
+PL 8305,Contemporary Urban Design
+PL 8306,Heritage and Cultural Regeneration
+PL 8307,Ecological Design
+PL 8308,Social Justice in Planning
+PL 8309,Urban Investments
+PL 8310,Waterfront Cities
+PL 8311,Directed Study
+PL 8312,Spec Topics I: Urban Planning
+PL 8313,Nature as a Cultural Construct
+PL 8314,Spec Topics II: Urban Planning
+PL 8315,Transportation Planning
+PL 8316,Site Planning
+PL 8317,Environmental Planning
+PL 8318,Advanced Site Planning
+PL 8319,Brownfields and Sustainable Development
 PLE 505,Cities and Technology: Foundations
 PLE 515,Environmental Planning
 PLE 525,Transportation Planning
@@ -3029,6 +4163,26 @@ POL 613,International Law for Human Protection
 POL 620,Sports and Politics
 POL 688,Colonialism and Imperialism
 POL 720,Canada in the Continent
+PP 8001,MRP/Thesis Development Seminar
+PP 8010,Internship
+PP 8100,History of Photography I
+PP 8102,Research Methods
+PP 8103,Photographic Collections
+PP 8104,Photographic Materials and Processes: The Nineteenth Century
+PP 8106,Photographic Materials and Processes: The Twentieth Century
+PP 8107,Digital Applications for Collection Management
+PP 8108,History of Photography II
+PP 8109,Photographic Preservation
+PP 8110,Cataloguing and Registration Methods
+PP 8111,Exhibition and Publication of Photographs
+PP 8150,History of Film 1
+PP 8151,Film Materials and Processes
+PP 8153,Management of Film Collections
+PP 8154,Topics in Early Film and its Preservation
+PP 8155,Issues in Film Curation and Exhibition
+PP 8156,Film Production Processes
+PP 8206,Topics in Film Preservation: Orphan Films
+PP 8207,Digital Preservation
 PPA 101,Cdn Public Administration I: Institutions
 PPA 102,Cdn Public Administration II: Processes
 PPA 120,Canadian Politics and Government
@@ -3061,6 +4215,80 @@ PPN 302,Promoting Community Health
 PPN 303,Promoting Mental Health
 PPN 401,Transition to the Profession
 PPN 402,Preparation for Independent Practice
+PS 8101,Statistics and Research Design I
+PS 8102,Statistics and Research Design II
+PS 8103,Clinical Research Methods
+PS 8201,Applied and Translational Research Methods
+PS 8202,Practicum in Psychological Science I
+PS 8203,Psychological Science Seminar I
+PS 8301,Psychopathology
+PS 8303,Systems of Psychotherapy
+PS 8304,Treatment of Psychological Disorders
+PS 8306,Practicum in Clinical Psychology I
+PS 8309,Psychological Assessment I
+PS 8310,Psychological Assessment II
+PS 8312,Culturally Informed Clinical Practice
+PS 8501,Special Topics in Cognition
+PS 8502,Special Topics in Developmental Psych.
+PS 8503,Special Topics in Health Psychology
+PS 8504,Special Topics in Social Psychology
+PS 8506,Perceptual and Cognitive Ergonomics
+PS 8507,Cognitive Neuroscience
+PS 8508,Critical Perspectives in Psychology
+PS 8509,Culture and Identity
+PS 8510,Early Development
+PS 8511,Gender and Health
+PS 8512,Human Memory
+PS 8513,Multivariate Statistical Analysis
+PS 8515,Psychology of Aging
+PS 8516,Psychology and Law
+PS 8517,Psychometric Theory and Research
+PS 8518,Research Design in Child Development
+PS 8519,Social Cognition
+PS 8520,Social-Cognitive Development
+PS 8521,Community Psychology
+PS 8522,Directed Readings in Psychological Science
+PS 8523,Prejudice and Discrimination
+PS 8524,Perception and Action
+PS 8525,Practicum in Teaching
+PS 8526,Special Topics in Perception
+PS 8527,Computational Methods in Psychology
+PS 8528,Systematic Meta-Analytic Reviews
+PS 8529,Qualitative Research Methods
+PS 8530,Psychology of Body Image
+PS 8531,Anatomy of the Human Brain
+PS 8532,Cognitive Aging
+PS 8533,Program Evaluation
+PS 8534,Special Topics in Biopsychology
+PS 8535,Sleep
+PS 8536,Special Topics in Sexuality
+PS 8537,Special Topics in Psychological Methods
+PS 8538,Industrial/Organizational Psychology
+PS 8701,Special Topics in Clinical Psychology
+PS 8703,Anxiety Disorders
+PS 8704,Developmental Psychopathology
+PS 8705,Clinical Neuropsychology
+PS 8706,Clinical Psychopharmacology
+PS 8707,Cognition and Psychopathology
+PS 8708,Eating Disorders
+PS 8709,Directed Readings: Clinical Psychology
+PS 8710,Couple and Family Therapy
+PS 8711,Child and Adolescent Intervention
+PS 8712,Mood Disorders
+PS 8713,Psychology of Addictive Disorders
+PS 8714,Multilevel Modelling
+PS 8715,Structural Equation Modelling
+PS 9101,History of Psychology
+PS 9201,Professional Issues and Ethics in Psychological Science
+PS 9202,Practicum in Psychological Science II
+PS 9203,Practicum in Psychological Science III
+PS 9204,Psychological Science Seminar II
+PS 9301,Ethical and Prof Issues in Clinical Psych
+PS 9303,Practicum in Clinical Psychology II
+PS 9304,Practicum in Clinical Psychology III
+PS 9305,Practicum in Clinical Psychology IV
+PS 9306,Cognitive and Behavioural Therapies
+PS 9307,"Supervision, Consultation, & Evaluation"
 PSY 102,Introduction to Psychology I
 PSY 105,Foundations of Psychology
 PSY 124,Social Psychology
@@ -3322,6 +4550,20 @@ RTA 994,Advanced Sport Media and Documentary
 RTA 995,Embodied Digital Media: Research/Design
 RTA 996,The Art of Podcasting
 RTA 999,RTA in LA
+SA 8901,Geospatial Data Analytics
+SA 8902,Database Management and Spatial Technologies
+SA 8903,Applied Spatial Statistics
+SA 8904,GIS Project Management Applications
+SA 8905,Cartography and Geovisualization
+SA 8906,Special Topics: Spatial Analysis
+SA 8909,Directed Study in Spatial Analysis
+SA 8911,Geodemographics
+SA 8912,Spatial Technology in Strategic Planning
+SA 8921,Spatial Analysis of Land Resources
+SA 8922,Remote Sensing and Spatial Analysis
+SA 8923,Land/Geographic Information Systems
+SA 8931,Community Analytics
+SA 8991,Internship
 SCI 102,Chaos and Fractals
 SCI 130,Mobile Robotic Devices Embedded Systems
 SCI 180,Orientation
@@ -3335,9 +4577,56 @@ SCI 243,Continuity and Risk Management
 SCI 444,Cybersecurity and Society
 SCI 888,Evidence-based Innovation
 SCI 999,Research Practicum
+SD 8010,Elements of Scripted Storytelling
+SD 8011,Script Analysis
+SD 8012,Research Methods for Scriptwriting
+SD 8013,Writing for Visual Media
+SD 8014,Acting and Directing for Writers
+SD 8015,Graduate Writing Seminar 1
+SD 8016,Graduate Writing Seminar 2
+SD 8017,Contemporary Practice in Scriptwriting
+SD 8018,Business of Scriptwriting and SD
 SEM 101,"Sign, Sense and Meaning"
 SEM 102,Introduction to Visual Semiotics
 SEM 301,"Body, Mind, and Imagination"
+SK 8103,Advanced Research for Social Change
+SK 8104,Practice Research Seminar
+SK 8105,Field Practicum
+SK 8106,Social Work Practice with Black Canadians
+SK 8201,Critical Approaches to Advanced Community Work
+SK 8202,Critical Perspectives on Child Welfare
+SK 8203,The Settlement Experience in Canada
+SK 8204,Advanced Anti-Oppression Practice in Health
+SK 8205,Critical Perspectives on Anti-Racism
+SK 8206,Advanced Anti-Oppression Practice in Sexuality and Gender Variance
+SK 8207,Critical Social Policy
+SK 8208,Indigenous Knowledge in Social Work
+SK 8209,Indigenous Resurgence in Social Work
+SK 8210,International Social Work
+SK 8211,Directed Studies
+SK 8212,Critical Perspectives on Mental Health
+SK 8213,Socially Engaged Media
+SK 8214,Special Topics in SW
+SM 8000,Research Seminar
+SM 8103,Applied Research Methods I
+SM 8104,Applied Research Methods II
+SM 8700,Directed Reading: Accounting
+SM 8701,Directed Reading: Bus Tech Mgmt
+SM 8702,Directed Reading: Econ & Mgmt Sci
+SM 8703,Directed Reading: Finance
+SM 8704,Directed Reading: Entrp & Strategy
+SM 8705,Directed Reading: Glbl Mgmt Studies
+SM 8706,Directed Reading: Health Serv Mgmt
+SM 8707,Directed Reading: Health Info Mgmt
+SM 8708,Directed Reading: Hosp Tourism Mgmt
+SM 8709,Directed Reading: HR Mgmt & Org Beh
+SM 8710,Directed Reading: Law & Business
+SM 8711,Directed Reading: Marketing Mgmt
+SM 8712,Directed Reading: Real Estate Mgmt
+SM 8713,Directed Reading: Retail Mgmt
+SM 8722,Special Topics
+SM 8723,Advanced Data Analytics in Business
+SM 8901,Directed Readings
 SOC 103,How Society Works
 SOC 104,Understanding Society
 SOC 105,Introduction to Sociology
@@ -3460,6 +4749,14 @@ SSH 400,Special Topics in Social Ventures
 SSH 500,Peer Learning Experience
 SSH 502,Community Action Research
 SSH 505,Making the Future
+ST 8101,Foundations of CST-OCSE
+ST 8102,(Interdisciplinary and Transdisciplinary) Perspectives on Practice 1
+ST 8103,Research Methods
+ST 8104,(Interdisciplinary and Transdisciplinary) Perspectives on Practice 2
+ST 8105,Ethics and Equity
+ST 8106,Integrated Practices 1
+ST 8107,Integrated Practices 2
+ST 8108,Integrated Seminar
 SWP 132,Critical Social Work Foundations
 SWP 201,Preparing for Social Work Practice
 SWP 301,Decolonizing and Anti-Oppression Practice
@@ -3588,6 +4885,9 @@ THT 419,Costume Design II
 THT 500,Structure for Performing Arts
 THT 582,Show Systems Engineering
 THT 893,Sound Special Topics
+UH 9010,Theories and Concepts in Urban Health
+UH 9011,Research in Urban Health Settings
+UH 9012,Seminar
 UWC 200,The Life of Freshwater
 UWC 600,"Canadian Water Issues, Law and Policy"
 WKT 100,Work Term I - TRSM

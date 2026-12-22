@@ -18,7 +18,7 @@ export function parseCoursesCsv(text: string): CourseRow[] {
     if (!match) throw new Error(`Bad CSV line ${i + 2}: ${line}`);
     const code = match[1]!.trim().toUpperCase().replace(/\s+/g, " ");
     const title = (match[2] !== undefined ? match[2].replace(/""/g, '"') : match[3]!).trim();
-    if (!/^[A-Z]{2,4} \d{3}$/.test(code)) throw new Error(`Bad course code on line ${i + 2}: ${code}`);
+    if (!/^[A-Z]{2,4} \d{3,4}[A-Z]?$/.test(code)) throw new Error(`Bad course code on line ${i + 2}: ${code}`);
     if (!title) throw new Error(`Missing title on line ${i + 2}`);
     return { code, title };
   });
