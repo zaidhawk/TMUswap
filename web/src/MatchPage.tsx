@@ -4,6 +4,7 @@ import { api, ApiError, type Match, type User } from "./api";
 import { getSocket } from "./socket";
 import { KIND_LABELS } from "./sections";
 import { Chat } from "./Chat";
+import { ChatSidebar } from "./Chats";
 import { Countdown } from "./Countdown";
 import { ReportForm } from "./ReportForm";
 
@@ -107,6 +108,12 @@ export function MatchPage({ user }: { user: User }) {
         </p>
       </div>
 
+      {chatOpen && (
+        <div className="match-sidebar">
+          <ChatSidebar activeMatchId={match.id} myUserId={user.id} />
+        </div>
+      )}
+
       <div className="match-info">
         <div className="card">
           <p>
@@ -174,7 +181,7 @@ export function MatchPage({ user }: { user: User }) {
 
       {chatOpen && (
         <div className="match-chat">
-          <Chat matchId={match.id} myUserId={user.id} canSend={chatOpen} />
+          <Chat key={match.id} matchId={match.id} myUserId={user.id} canSend={chatOpen} />
         </div>
       )}
       <div className="match-report">

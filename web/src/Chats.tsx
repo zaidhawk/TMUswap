@@ -107,3 +107,67 @@ export function Chats({ myUserId }: { myUserId: string }) {
     </section>
   );
 }
+
+// Sidebar shown beside a match so students can jump straight between active chats.
+export function ChatSidebar({ activeMatchId, myUserId }: { activeMatchId: string; myUserId: string }) {
+  const [chats, setChats] = useState<ChatThread[]>([]);
+
+  const load = useCallback(() => {
+    api<{ chats: ChatThread[]; totalUnread: number }>("/matches/chats")
+      .then(({ chats }) => setChats(chats))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    load();
+    const socket = getSocket();
+    const events = ["chat:message", "chat:read", "match:updated", "connect"];
+    for (const event of events) socket.on(event, load);
+    return () => {
+      for (const event of events) socket.off(event, load);
+    };
+  }, [load]);
+
+  return (
+    <aside className="card chat-sidebar" aria-label="Your chats">
+      <h3>Chats</h3>
+      <div className="chat-sidebar-list">
+        {chats.map((c) => {
+          const title = c.otherNames.length > 0 ? c.otherNames.join(", ") : "Student";
+          const initial = title.trim().charAt(0).toUpperCase() || "?";
+          const when = c.lastMessage?.createdAt ?? c.createdAt;
+          const preview = c.lastMessage
+            ? `${c.lastMessage.senderId === myUserId ? "You: " : ""}${c.lastMessage.body}`
+            : "No messages yet";
+
+          return (
+            <Link
+              key={c.matchId}
+              to={`/matches/${c.matchId}`}
+              className={`chat-sidebar-item${c.matchId === activeMatchId ? " active" : ""}${c.unreadCount > 0 ? " unread" : ""}`}
+            >
+              <div className="chat-avatar small" aria-hidden="true">
+                {initial}
+              </div>
+              <div className="chat-sidebar-body">
+                <div className="chat-sidebar-top">
+                  <strong className="chat-sidebar-name">{title}</strong>
+                  <span className="chat-item-time">{shortTime(when)}</span>
+                </div>
+                <div className="chat-sidebar-sub">
+                  <span className="chat-sidebar-course">{c.courseCode}</span>
+                  <span className="chat-sidebar-preview">{preview}</span>
+                  {c.unreadCount > 0 && (
+                    <span className="unread-pill" aria-label={`${c.unreadCount} unread`}>
+                      {c.unreadCount > 99 ? "99+" : c.unreadCount}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </aside>
+  );
+}

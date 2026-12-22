@@ -624,6 +624,10 @@ button.result:hover {
   min-width: 0;
 }
 
+.match-sidebar {
+  display: none;
+}
+
 @media (min-width: 900px) {
   .match-layout.with-chat {
     display: grid;
@@ -663,6 +667,34 @@ button.result:hover {
   .match-layout .chat-log {
     min-height: 0;
     max-height: none;
+  }
+}
+
+@media (min-width: 1120px) {
+  main.wide:has(.match-layout.with-chat) {
+    max-width: 1280px;
+  }
+
+  .match-layout.with-chat {
+    grid-template-columns: 260px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head head head"
+      "sidebar info chat"
+      ". report report";
+    column-gap: 20px;
+  }
+
+  .match-sidebar {
+    grid-area: sidebar;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+  }
+
+  .match-sidebar .chat-sidebar {
+    position: absolute;
+    inset: 0;
   }
 }
 
@@ -1038,4 +1070,113 @@ table.stats thead th:not(:first-child) {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+}
+
+/* Left sidebar on desktop match pages for switching between chats */
+.chat-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+.card.chat-sidebar:hover {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.chat-sidebar h3 {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.chat-sidebar-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chat-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.chat-sidebar-item:hover {
+  background: var(--pill-bg);
+}
+
+.chat-sidebar-item.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.chat-avatar.small {
+  width: 34px;
+  height: 34px;
+  font-size: 0.88rem;
+}
+
+.chat-sidebar-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.chat-sidebar-top {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.chat-sidebar-name {
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-sidebar-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chat-sidebar-course {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.chat-sidebar-preview {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-sidebar-item.unread .chat-sidebar-preview {
+  color: var(--text);
+  font-weight: 500;
 }
