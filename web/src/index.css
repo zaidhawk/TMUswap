@@ -520,20 +520,47 @@ button.result:hover {
 }
 
 .chat {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.card.chat:hover {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.chat h3 {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1rem;
 }
 
 .chat-log {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-height: 360px;
+  min-height: 260px;
+  max-height: 380px;
   overflow-y: auto;
-  padding: 8px;
+  padding: 12px;
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 10px;
+}
+
+.chat-spacer {
+  flex: 1 1 auto;
+}
+
+.chat-empty-note {
+  text-align: center;
+  padding: 8px 0;
 }
 
 .bubble {
@@ -541,12 +568,14 @@ button.result:hover {
   align-self: flex-start;
   padding: 8px 12px;
   border-radius: 12px;
+  background: var(--surface);
   border: 1px solid var(--border);
 }
 
 .bubble.mine {
   align-self: flex-end;
-  border-color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
 }
 
 .bubble p {
@@ -575,12 +604,23 @@ button.result:hover {
   font-weight: 600;
 }
 
-/* Match page: one column on phones (details, chat, report). On wide screens the chat moves to
-   its own column on the right, next to the details and countdown. */
+/* Match page: single column on phones, and side by side cards on wider screens. */
+.match-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .match-info {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+}
+
+.match-chat {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 
@@ -589,11 +629,16 @@ button.result:hover {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
+      "head head"
       "info chat"
-      "report chat";
-    grid-template-rows: auto 1fr;
-    column-gap: 32px;
-    align-items: start;
+      "report report";
+    column-gap: 24px;
+    row-gap: 16px;
+    align-items: stretch;
+  }
+
+  .match-head {
+    grid-area: head;
   }
 
   .match-info {
@@ -602,6 +647,13 @@ button.result:hover {
 
   .match-chat {
     grid-area: chat;
+    position: relative;
+    min-height: 420px;
+  }
+
+  .match-chat .chat {
+    position: absolute;
+    inset: 0;
   }
 
   .match-report {
@@ -609,7 +661,8 @@ button.result:hover {
   }
 
   .match-layout .chat-log {
-    max-height: 60vh;
+    min-height: 0;
+    max-height: none;
   }
 }
 
