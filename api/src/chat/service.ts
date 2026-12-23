@@ -1,12 +1,15 @@
-import { and, count, desc, eq, gt, inArray, lt, ne, or, sql } from "drizzle-orm";
+import { and, count, desc, eq, gt, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { z } from "zod";
+import { config } from "../config.js";
 import { db } from "../db/index.js";
 import { courses, matches, matchMembers, messages, sections, swapRequests, users, type User } from "../db/schema.js";
-import { sendAdminAlert } from "../email.js";
+import { sendAdminAlert, sendCountdownReady, sendMatchReady, sendNewChatMessage } from "../email.js";
 
 export const MAX_MESSAGES_PER_MINUTE = 30;
 export const PAGE_SIZE = 50;
+export const CHAT_EMAIL_COOLDOWN_MS = 10 * 60 * 1000;
+export const COUNTDOWN_EMAIL_COOLDOWN_MS = 5 * 60 * 1000;
 
 // Selling seats is against the rules (and TMU's), so the first chat message in a match that
 // mentions money is emailed to the admin to review. It's a nudge for a human, not a block.
@@ -67,6 +70,31 @@ export async function matchMemberUserIds(matchId: string): Promise<string[]> {
     .innerJoin(swapRequests, eq(swapRequests.id, matchMembers.requestId))
     .where(eq(matchMembers.matchId, matchId));
   return rows.map((r) => r.userId);
+}
+
+const ACTIVE_PRESENCE_STATUSES = ["proposed", "accepted", "counting_down"] as const;
+
+// Finds active matches this user belongs to and the other members who should hear presence updates.
+export async function activePresencePeers(
+  userId: string,
+): Promise<{ matchIds: string[]; peerUserIds: string[] }> {
+  const mine = await db
+    .select({ matchId: matchMembers.matchId })
+    .from(matchMembers)
+    .innerJoin(swapRequests, eq(swapRequests.id, matchMembers.requestId))
+    .innerJoin(matches, eq(matches.id, matchMembers.matchId))
+    .where(and(eq(swapRequests.userId, userId), inArray(matches.status, [...ACTIVE_PRESENCE_STATUSES])));
+
+  if (mine.length === 0) return { matchIds: [], peerUserIds: [] };
+  const matchIds = [...new Set(mine.map((r) => r.matchId))];
+
+  const peers = await db
+    .select({ userId: swapRequests.userId })
+    .from(matchMembers)
+    .innerJoin(swapRequests, eq(swapRequests.id, matchMembers.requestId))
+    .where(and(inArray(matchMembers.matchId, matchIds), ne(swapRequests.userId, userId)));
+
+  return { matchIds, peerUserIds: [...new Set(peers.map((p) => p.userId))] };
 }
 
 // Marks every message in this match as read for the user.
@@ -251,7 +279,7 @@ async function flagMoneyMention(user: User, matchId: string, messageId: string) 
   );
 }
 
-// The course code of a match, for admin emails.
+// The course code of a match, for admin and student emails.
 export async function matchCourseCode(matchId: string): Promise<string | undefined> {
   const [row] = await db
     .select({ code: courses.code })
@@ -261,6 +289,95 @@ export async function matchCourseCode(matchId: string): Promise<string | undefin
     .where(eq(matchMembers.matchId, matchId))
     .limit(1);
   return row?.code;
+}
+
+// Atomically records a notification timestamp if the cooldown has elapsed so rapid events only send one email.
+async function claimNotificationSlot(matchId: string, requestId: string, cooldownMs: number): Promise<boolean> {
+  const cutoff = new Date(Date.now() - cooldownMs);
+  const [claimed] = await db
+    .update(matchMembers)
+    .set({ lastNotifiedAt: sql`now()` })
+    .where(
+      and(
+        eq(matchMembers.matchId, matchId),
+        eq(matchMembers.requestId, requestId),
+        or(isNull(matchMembers.lastNotifiedAt), lt(matchMembers.lastNotifiedAt, cutoff)),
+      ),
+    )
+    .returning({ requestId: matchMembers.requestId });
+  return claimed !== undefined;
+}
+
+// Loads the other members of a match for email pings.
+async function otherMatchMembers(matchId: string, excludingUserId: string) {
+  return db
+    .select({
+      requestId: matchMembers.requestId,
+      userId: swapRequests.userId,
+      email: users.email,
+      countdownPressedAt: matchMembers.countdownPressedAt,
+    })
+    .from(matchMembers)
+    .innerJoin(swapRequests, eq(swapRequests.id, matchMembers.requestId))
+    .innerJoin(users, eq(users.id, swapRequests.userId))
+    .where(and(eq(matchMembers.matchId, matchId), ne(swapRequests.userId, excludingUserId)));
+}
+
+// Emails members who accepted earlier so they know everyone is in and chat is open.
+export async function notifyMatchReady(matchId: string, acceptedByUserId: string): Promise<void> {
+  const [others, courseCode] = await Promise.all([
+    otherMatchMembers(matchId, acceptedByUserId),
+    matchCourseCode(matchId),
+  ]);
+  const url = `${config.webOrigin}/matches/${matchId}`;
+  const label = courseCode ?? "course";
+  for (const member of others) {
+    sendMatchReady(member.email, label, url).catch((err) => console.error("Match ready email failed:", err));
+  }
+}
+
+// Emails match members who are not currently viewing this chat, at most once per cooldown window.
+export async function notifyChatMessage(
+  matchId: string,
+  sender: User,
+  body: string,
+  isViewing: (userId: string) => boolean,
+): Promise<void> {
+  const [others, courseCode] = await Promise.all([otherMatchMembers(matchId, sender.id), matchCourseCode(matchId)]);
+  const url = `${config.webOrigin}/matches/${matchId}`;
+  const label = courseCode ?? "course";
+  const senderName = sender.displayName ?? "Your swap partner";
+
+  for (const member of others) {
+    if (isViewing(member.userId)) continue;
+    const claimed = await claimNotificationSlot(matchId, member.requestId, CHAT_EMAIL_COOLDOWN_MS);
+    if (!claimed) continue;
+    sendNewChatMessage(member.email, label, senderName, body, url).catch((err) =>
+      console.error("Chat message email failed:", err),
+    );
+  }
+}
+
+// Emails match members who have not pressed Start yet and are not viewing the match page.
+export async function notifyCountdownReady(
+  matchId: string,
+  sender: User,
+  isViewing: (userId: string) => boolean,
+): Promise<void> {
+  const [others, courseCode] = await Promise.all([otherMatchMembers(matchId, sender.id), matchCourseCode(matchId)]);
+  const url = `${config.webOrigin}/matches/${matchId}`;
+  const label = courseCode ?? "course";
+  const senderName = sender.displayName ?? "Your swap partner";
+
+  for (const member of others) {
+    if (member.countdownPressedAt !== null) continue;
+    if (isViewing(member.userId)) continue;
+    const claimed = await claimNotificationSlot(matchId, member.requestId, COUNTDOWN_EMAIL_COOLDOWN_MS);
+    if (!claimed) continue;
+    sendCountdownReady(member.email, label, senderName, url).catch((err) =>
+      console.error("Countdown ready email failed:", err),
+    );
+  }
 }
 
 // One page of chat history, oldest first. Pass the id of the oldest message you already have

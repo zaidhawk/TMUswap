@@ -76,6 +76,62 @@ export async function sendOfferAccepted(email: string, courseCode: string, match
   });
 }
 
+export async function sendMatchReady(email: string, courseCode: string, matchUrl: string): Promise<void> {
+  await sendEmail({
+    to: email,
+    subject: `Everyone accepted your ${courseCode} swap`,
+    text: [
+      `Everyone has accepted your ${courseCode} swap, so the chat is open now.`,
+      "",
+      `Open the chat to pick a time and start the countdown together: ${matchUrl}`,
+      "",
+      FOOTER,
+    ].join("\n"),
+  });
+}
+
+export async function sendNewChatMessage(
+  email: string,
+  courseCode: string,
+  senderName: string,
+  body: string,
+  matchUrl: string,
+): Promise<void> {
+  const preview = body.length > 160 ? `${body.slice(0, 159)}…` : body;
+  await sendEmail({
+    to: email,
+    subject: `New message about your ${courseCode} swap`,
+    text: [
+      `${senderName} sent you a message about your ${courseCode} swap:`,
+      "",
+      `"${preview}"`,
+      "",
+      `Reply and plan your swap here: ${matchUrl}`,
+      "",
+      FOOTER,
+    ].join("\n"),
+  });
+}
+
+export async function sendCountdownReady(
+  email: string,
+  courseCode: string,
+  senderName: string,
+  matchUrl: string,
+): Promise<void> {
+  await sendEmail({
+    to: email,
+    subject: `${senderName} is ready to swap ${courseCode} now`,
+    text: [
+      `${senderName} just pressed Start countdown for your ${courseCode} swap and is waiting for you.`,
+      "",
+      `Jump in and press Start so the countdown begins for everyone at once: ${matchUrl}`,
+      "",
+      FOOTER,
+    ].join("\n"),
+  });
+}
+
 // Something for the admin to review: a report, or a chat that mentions money.
 export async function sendAdminAlert(subject: string, text: string): Promise<void> {
   await sendEmail({ to: config.adminEmail, subject: `[TMU Swap admin] ${subject}`, text });

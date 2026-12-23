@@ -5,7 +5,13 @@ import { config } from "../config.js";
 import { findSessionUser } from "../auth/middleware.js";
 import { SESSION_COOKIE } from "../auth/sessions.js";
 import type { User } from "../db/schema.js";
-import { isMatchMember, matchMemberUserIds, sendMessage } from "../chat/service.js";
+import {
+  activePresencePeers,
+  isMatchMember,
+  matchMemberUserIds,
+  notifyChatMessage,
+  sendMessage,
+} from "../chat/service.js";
 
 let io: Server | null = null;
 
@@ -21,6 +27,23 @@ export function emitToUsers(userIds: string[], event: string, payload: unknown) 
 // Sends an event to everyone viewing this match's chat.
 export function emitToMatch(matchId: string, event: string, payload: unknown) {
   io?.to(matchRoom(matchId)).emit(event, payload);
+}
+
+// True when this user has at least one live socket connected.
+export function isUserOnline(userId: string): boolean {
+  return (io?.sockets.adapter.rooms.get(userRoom(userId))?.size ?? 0) > 0;
+}
+
+// True when this user currently has a socket joined to this match room.
+export function isUserInMatch(userId: string, matchId: string): boolean {
+  if (!io) return false;
+  const userSockets = io.sockets.adapter.rooms.get(userRoom(userId));
+  const matchSockets = io.sockets.adapter.rooms.get(matchRoom(matchId));
+  if (!userSockets || !matchSockets) return false;
+  for (const socketId of userSockets) {
+    if (matchSockets.has(socketId)) return true;
+  }
+  return false;
 }
 
 // Reads one cookie from a raw Cookie header: "a=1; sid=abc" → "abc".
@@ -58,7 +81,26 @@ export function attachRealtime(httpServer: HttpServer): Server {
 
   io.on("connection", (socket) => {
     const user = socket.data.user as User;
+    const wasOnline = isUserOnline(user.id);
     socket.join(userRoom(user.id));
+
+    if (!wasOnline) {
+      activePresencePeers(user.id)
+        .then(({ matchIds, peerUserIds }) => {
+          if (peerUserIds.length > 0) emitToUsers(peerUserIds, "presence:changed", { matchIds });
+        })
+        .catch(() => {});
+    }
+
+    socket.on("disconnect", () => {
+      if (!isUserOnline(user.id)) {
+        activePresencePeers(user.id)
+          .then(({ matchIds, peerUserIds }) => {
+            if (peerUserIds.length > 0) emitToUsers(peerUserIds, "presence:changed", { matchIds });
+          })
+          .catch(() => {});
+      }
+    });
 
     // Open a match's chat. Only members get in.
     socket.on("match:join", async (rawMatchId: unknown, rawAck: unknown) => {
@@ -70,6 +112,12 @@ export function attachRealtime(httpServer: HttpServer): Server {
       }
       await socket.join(matchRoom(matchId.data));
       ack({ ok: true });
+    });
+
+    // Leave a match room when the student navigates to another page.
+    socket.on("match:leave", (rawMatchId: unknown) => {
+      const matchId = matchIdSchema.safeParse(rawMatchId);
+      if (matchId.success) void socket.leave(matchRoom(matchId.data));
     });
 
     socket.on("message:send", async (raw: unknown, rawAck: unknown) => {
@@ -88,6 +136,9 @@ export function attachRealtime(httpServer: HttpServer): Server {
         emitToMatch(input.data.matchId, "message:new", result.message);
         const memberIds = await matchMemberUserIds(input.data.matchId);
         emitToUsers(memberIds, "chat:message", result.message);
+        await notifyChatMessage(input.data.matchId, user, result.message.body, (uid) =>
+          isUserInMatch(uid, input.data.matchId),
+        ).catch((err) => console.error("Chat notification failed:", err));
         ack({ ok: true, message: result.message });
       } catch (err) {
         console.error("message:send failed:", err);

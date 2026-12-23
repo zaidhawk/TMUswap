@@ -6,8 +6,8 @@ import { db } from "../db/index.js";
 import { courses, matches, matchMembers, sections, swapRequests, users } from "../db/schema.js";
 import { currentUser, requireAuth } from "../auth/middleware.js";
 import { parseBody } from "../validate.js";
-import { listChats, loadMessages, markChatRead } from "../chat/service.js";
-import { emitToUsers } from "../realtime/io.js";
+import { listChats, loadMessages, markChatRead, notifyCountdownReady, notifyMatchReady } from "../chat/service.js";
+import { emitToUsers, isUserInMatch, isUserOnline } from "../realtime/io.js";
 import { endMatch, tryMatchRequest } from "./engine.js";
 import { COUNTDOWN_LEAD_MS, clock, countdownBlockedReason, swapSteps } from "./countdown.js";
 
@@ -68,6 +68,7 @@ async function loadMatchView(matchId: string, userId: string) {
     pressedStart: r.countdownPressedAt !== null,
     goesFirst: r.memberId === match.firstRequestId,
     isMe: r.userId === userId,
+    online: isUserOnline(r.userId),
   }));
 
   const now = new Date();
@@ -132,7 +133,9 @@ async function changeMatch(
     match: typeof matches.$inferSelect,
     members: Member[],
     mine: Member,
-  ) => Promise<{ status: number; error: string } | { reopened?: string[] } | void>,
+  ) => Promise<
+    { status: number; error: string } | { reopened?: string[]; becameAccepted?: boolean; pressedWaiting?: boolean } | void
+  >,
 ) {
   return db.transaction(async (tx) => {
     // Lock the match so members acting at the same moment are handled one at a time.
@@ -252,8 +255,12 @@ matchesRouter.post("/:id/accept", async (req, res) => {
     }
     if (members.every((m) => m.acceptedAt || m.requestId === mine.requestId)) {
       await tx.update(matches).set({ status: "accepted" }).where(eq(matches.id, match.id));
+      return { becameAccepted: true };
     }
   });
+  if ("becameAccepted" in result && result.becameAccepted) {
+    await notifyMatchReady(id, user.id);
+  }
   await respond(res, id, user.id, result);
 });
 
@@ -315,8 +322,13 @@ matchesRouter.post("/:id/start-countdown", async (req, res) => {
         .update(matches)
         .set({ status: "counting_down", countdownStartsAt: new Date(Date.now() + COUNTDOWN_LEAD_MS) })
         .where(eq(matches.id, match.id));
+    } else if (body.press) {
+      return { pressedWaiting: true };
     }
   });
+  if ("pressedWaiting" in result && result.pressedWaiting) {
+    await notifyCountdownReady(id, user, (uid) => isUserInMatch(uid, id));
+  }
   await respond(res, id, user.id, result);
 });
 

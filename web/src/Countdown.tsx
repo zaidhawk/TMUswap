@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Match, SwapStep } from "./api";
+import { notifyBrowser, playPing } from "./notify";
 
 type Props = {
   match: Match;
@@ -36,6 +37,16 @@ export function Countdown({ match, clockOffset, busy, onPress, onChooseFirst, on
   // delay), which would otherwise briefly show 11.
   const secondsLeft = startsAt === null ? null : Math.min(10, Math.ceil((startsAt - now) / 1000));
   const closed = match.status === "completed" || match.status === "failed";
+  const alertedGoRef = useRef<number | null>(null);
+
+  // Chime and notify once when the countdown hits Go so students in MyServiceHub hear it right away.
+  useEffect(() => {
+    if (match.status !== "counting_down" || startsAt === null || secondsLeft === null || secondsLeft > 0) return;
+    if (alertedGoRef.current === startsAt) return;
+    alertedGoRef.current = startsAt;
+    playPing("go");
+    notifyBrowser("Go! Do your swap step now", `${match.courseCode} countdown finished.`, `/matches/${match.id}`);
+  }, [match.status, match.courseCode, match.id, startsAt, secondsLeft]);
 
   return (
     <div className="card">
@@ -80,9 +91,18 @@ export function Countdown({ match, clockOffset, busy, onPress, onChooseFirst, on
           {match.countdownBlockedReason ? (
             <p className="error">{match.countdownBlockedReason}</p>
           ) : (
-            <button disabled={busy} onClick={() => onPress(!me.pressedStart)} className={me.pressedStart ? "secondary" : ""}>
-              {me.pressedStart ? "Cancel my Start" : "Start countdown"}
-            </button>
+            <>
+              <button
+                disabled={busy}
+                onClick={() => onPress(!me.pressedStart)}
+                className={me.pressedStart ? "secondary" : ""}
+              >
+                {me.pressedStart ? "Cancel my Start" : "Start countdown"}
+              </button>
+              {me.pressedStart && (
+                <p className="hint">If they aren't on this page right now, we emailed them that you're ready.</p>
+              )}
+            </>
           )}
         </>
       )}
