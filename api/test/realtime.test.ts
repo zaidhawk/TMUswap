@@ -9,6 +9,7 @@ import { courses, messages, users } from "../src/db/schema.js";
 import { seedCourses } from "../src/courses/seed.js";
 import { attachRealtime, readCookie } from "../src/realtime/io.js";
 import { clock } from "../src/matching/countdown.js";
+import { emailsSentTo } from "../src/email.js";
 import { resetDb } from "./db.js";
 import { loginReady } from "./helpers.js";
 
@@ -354,5 +355,102 @@ describe("chat inbox and unread counts", () => {
     expect(inbox).toEqual({ chats: [], totalUnread: 0 });
 
     await eve.agent.post(`/matches/${matchId}/read`).expect(403);
+  });
+});
+
+describe("smart email pings", () => {
+  it("emails the waiting student when everyone accepts a match", async () => {
+    const { ann, bob, matchId } = await pairMatch({ accepted: false });
+    const beforeAnn = emailsSentTo("ann@torontomu.ca").length;
+    const beforeBob = emailsSentTo("bob@torontomu.ca").length;
+
+    await ann.agent.post(`/matches/${matchId}/accept`).send({ accept: true }).expect(200);
+    await bob.agent.post(`/matches/${matchId}/accept`).send({ accept: true }).expect(200);
+
+    const annNew = emailsSentTo("ann@torontomu.ca").slice(beforeAnn);
+    expect(annNew).toHaveLength(1);
+    expect(annNew[0]!.subject).toBe("Everyone accepted your CPS 510 swap");
+    expect(annNew[0]!.text).toContain(`/matches/${matchId}`);
+
+    // Bob is the one who just clicked accept, so he does not get a redundant email.
+    expect(emailsSentTo("bob@torontomu.ca").slice(beforeBob)).toHaveLength(0);
+  });
+
+  it("emails an offline member on chat messages once per cooldown window", async () => {
+    const { ann, matchId } = await pairMatch();
+    const annSocket = await joined(ann, matchId);
+    const beforeBob = emailsSentTo("bob@torontomu.ca").length;
+
+    // Bob is not in the match room, so the first message emails him and the second is throttled.
+    expect((await emit(annSocket, "message:send", { matchId, body: "yo u ready?" })).ok).toBe(true);
+    expect((await emit(annSocket, "message:send", { matchId, body: "im on myservicehub" })).ok).toBe(true);
+
+    const bobEmails = emailsSentTo("bob@torontomu.ca").slice(beforeBob);
+    expect(bobEmails).toHaveLength(1);
+    expect(bobEmails[0]!.subject).toBe("New message about your CPS 510 swap");
+    expect(bobEmails[0]!.text).toContain("yo u ready?");
+  });
+
+  it("does not email a member who is already viewing the match chat", async () => {
+    const { ann, bob, matchId } = await pairMatch();
+    const annSocket = await joined(ann, matchId);
+    await joined(bob, matchId);
+    const beforeBob = emailsSentTo("bob@torontomu.ca").length;
+
+    expect((await emit(annSocket, "message:send", { matchId, body: "hello right here" })).ok).toBe(true);
+
+    expect(emailsSentTo("bob@torontomu.ca").slice(beforeBob)).toHaveLength(0);
+  });
+
+  it("emails a waiting member when someone presses Start countdown while they are away", async () => {
+    const { ann, matchId } = await pairMatch();
+    const beforeBob = emailsSentTo("bob@torontomu.ca").length;
+
+    await ann.agent.post(`/matches/${matchId}/start-countdown`).send({ press: true }).expect(200);
+    // Toggling off and on within the cooldown window does not send a second email.
+    await ann.agent.post(`/matches/${matchId}/start-countdown`).send({ press: false }).expect(200);
+    await ann.agent.post(`/matches/${matchId}/start-countdown`).send({ press: true }).expect(200);
+
+    const bobEmails = emailsSentTo("bob@torontomu.ca").slice(beforeBob);
+    expect(bobEmails).toHaveLength(1);
+    expect(bobEmails[0]!.subject).toBe("Student ann is ready to swap CPS 510 now");
+    expect(bobEmails[0]!.text).toContain(`/matches/${matchId}`);
+  });
+
+  it("does not email on Start countdown if the other member is already viewing the match", async () => {
+    const { ann, bob, matchId } = await pairMatch();
+    await joined(bob, matchId);
+    const beforeBob = emailsSentTo("bob@torontomu.ca").length;
+
+    await ann.agent.post(`/matches/${matchId}/start-countdown`).send({ press: true }).expect(200);
+
+    expect(emailsSentTo("bob@torontomu.ca").slice(beforeBob)).toHaveLength(0);
+  });
+});
+
+describe("live online presence", () => {
+  it("reports online status on match view and notifies peers on connect and disconnect", async () => {
+    const { ann, bob, matchId } = await pairMatch();
+    const annSocket = await connect(ann.cookie);
+
+    // Before Bob connects, Ann sees Bob as offline.
+    const before = (await ann.agent.get(`/matches/${matchId}`).expect(200)).body.match;
+    expect(before.members.find((m: { isMe: boolean }) => !m.isMe).online).toBe(false);
+
+    // When Bob connects, Ann gets a presence event and now sees Bob as online.
+    const onlineEvent = next<{ matchIds: string[] }>(annSocket, "presence:changed");
+    const bobSocket = await connect(bob.cookie);
+    expect((await onlineEvent).matchIds).toContain(matchId);
+
+    const during = (await ann.agent.get(`/matches/${matchId}`).expect(200)).body.match;
+    expect(during.members.find((m: { isMe: boolean }) => !m.isMe).online).toBe(true);
+
+    // When Bob disconnects, Ann gets another presence event and sees Bob offline again.
+    const offlineEvent = next<{ matchIds: string[] }>(annSocket, "presence:changed");
+    bobSocket.disconnect();
+    expect((await offlineEvent).matchIds).toContain(matchId);
+
+    const after = (await ann.agent.get(`/matches/${matchId}`).expect(200)).body.match;
+    expect(after.members.find((m: { isMe: boolean }) => !m.isMe).online).toBe(false);
   });
 });

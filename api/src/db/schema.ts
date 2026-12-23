@@ -202,6 +202,7 @@ export const matchMembers = pgTable(
     acceptedAt: time("accepted_at"),
     countdownPressedAt: time("countdown_pressed_at"),
     lastReadAt: time("last_read_at"),
+    lastNotifiedAt: time("last_notified_at"),
   },
   (t) => [primaryKey({ columns: [t.matchId, t.requestId] })],
 );

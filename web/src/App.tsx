@@ -13,6 +13,7 @@ import { Rules } from "./Rules";
 import { Stats } from "./Stats";
 import { Feedback } from "./Feedback";
 import { disconnectSocket, getSocket } from "./socket";
+import { ensureNotificationPermission, notifyBrowser, playPing } from "./notify";
 
 type Auth =
   | { status: "loading" }
@@ -34,15 +35,45 @@ export function App() {
       .catch(() => {});
   }, []);
 
+  // Show unread count in the browser tab title so background tabs stand out.
+  useEffect(() => {
+    document.title = unreadChats > 0 ? `(${unreadChats}) TMU Swap` : "TMU Swap";
+  }, [unreadChats]);
+
+  // Ask for browser notification permission automatically on the first click once logged in.
+  useEffect(() => {
+    if (!ready) return;
+    const onFirstClick = () => ensureNotificationPermission();
+    window.addEventListener("click", onFirstClick, { once: true });
+    return () => window.removeEventListener("click", onFirstClick);
+  }, [ready]);
+
+  const myUserId = auth.status === "loggedIn" ? auth.user.id : null;
+
   // Once logged in, open the live connection: watch for new matches and chat messages on any page,
   // and track when the connection drops (Wi-Fi, phone sleeping, server restarting).
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !myUserId) return;
     refreshUnread();
     const socket = getSocket();
     const onNewMatch = (event: { matchId: string }) => {
       setNewMatchId(event.matchId);
       refreshUnread();
+      playPing("ready");
+      notifyBrowser("New swap match!", "Open TMU Swap to review and accept your match.", `/matches/${event.matchId}`);
+    };
+    const onChatMessage = (message: { matchId: string; senderId: string; senderName: string | null; body: string }) => {
+      refreshUnread();
+      if (message.senderId === myUserId) return;
+      const viewingThisMatch = window.location.pathname === `/matches/${message.matchId}`;
+      if (document.hidden || !viewingThisMatch) {
+        playPing("message");
+      }
+      notifyBrowser(
+        `${message.senderName ?? "Swap partner"} sent a message`,
+        message.body,
+        `/matches/${message.matchId}`,
+      );
     };
     const onConnect = () => {
       setConnection("online");
@@ -51,7 +82,7 @@ export function App() {
     const onDisconnect = () => setConnection("offline");
     socket.on("match:new", onNewMatch);
     socket.on("match:updated", refreshUnread);
-    socket.on("chat:message", refreshUnread);
+    socket.on("chat:message", onChatMessage);
     socket.on("chat:read", refreshUnread);
     socket.on("connect", onConnect);
     socket.on("disconnect", onDisconnect);
@@ -59,13 +90,13 @@ export function App() {
     return () => {
       socket.off("match:new", onNewMatch);
       socket.off("match:updated", refreshUnread);
-      socket.off("chat:message", refreshUnread);
+      socket.off("chat:message", onChatMessage);
       socket.off("chat:read", refreshUnread);
       socket.off("connect", onConnect);
       socket.off("disconnect", onDisconnect);
       socket.off("connect_error", onDisconnect);
     };
-  }, [ready, refreshUnread]);
+  }, [ready, myUserId, refreshUnread]);
 
   // Ask the API who we are. A 401 just means "not logged in".
   function loadSession() {

@@ -65,6 +65,7 @@ export type MatchMember = {
   pressedStart: boolean;
   goesFirst: boolean;
   isMe: boolean;
+  online: boolean;
 };
 
 export type SwapStep = {

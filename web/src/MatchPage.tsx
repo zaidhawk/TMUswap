@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { api, ApiError, type Match, type User } from "./api";
 import { getSocket } from "./socket";
 import { KIND_LABELS } from "./sections";
+import { notifyBrowser, playPing } from "./notify";
 import { Chat } from "./Chat";
 import { ChatSidebar } from "./Chats";
 import { Countdown } from "./Countdown";
@@ -27,8 +28,25 @@ export function MatchPage({ user }: { user: User }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(() => Date.now());
+  const prevPressedRef = useRef<Set<string> | null>(null);
 
   const show = useCallback((m: Match) => {
+    const othersPressed = new Set(m.members.filter((x) => !x.isMe && x.pressedStart).map((x) => x.memberId));
+    if (prevPressedRef.current !== null && m.status === "accepted") {
+      const newlyPressed = m.members.filter(
+        (x) => !x.isMe && x.pressedStart && !prevPressedRef.current!.has(x.memberId),
+      );
+      if (newlyPressed.length > 0) {
+        playPing("ready");
+        const who = newlyPressed.map((x) => x.displayName).join(", ");
+        notifyBrowser(
+          "Ready to swap!",
+          `${who} pressed Start countdown for ${m.courseCode}.`,
+          `/matches/${m.id}`,
+        );
+      }
+    }
+    prevPressedRef.current = othersPressed;
     setMatch(m);
     setNow(Date.now());
     setClockOffset(new Date(m.serverTime).getTime() - Date.now());
@@ -41,8 +59,9 @@ export function MatchPage({ user }: { user: User }) {
   }, []);
 
   // Load the match, and reload whenever the server says it changed (someone accepted,
-  // pressed Start, and so on) or the connection comes back after a drop.
+  // pressed Start, came online, and so on) or the connection comes back after a drop.
   useEffect(() => {
+    prevPressedRef.current = null;
     let stopped = false;
     function load() {
       api<{ match: Match }>(`/matches/${id}`)
@@ -52,14 +71,19 @@ export function MatchPage({ user }: { user: User }) {
     function onUpdate(event: { matchId: string }) {
       if (event.matchId === id) load();
     }
+    function onPresence(event: { matchIds: string[] }) {
+      if (id && event.matchIds.includes(id)) load();
+    }
 
     load();
     const socket = getSocket();
     socket.on("match:updated", onUpdate);
+    socket.on("presence:changed", onPresence);
     socket.on("connect", load);
     return () => {
       stopped = true;
       socket.off("match:updated", onUpdate);
+      socket.off("presence:changed", onPresence);
       socket.off("connect", load);
     };
   }, [id, show]);
@@ -121,9 +145,15 @@ export function MatchPage({ user }: { user: User }) {
             {giverToMe ? ` from ${giverToMe.displayName}` : ""}.
           </p>
           {others.map((m) => (
-            <p key={m.memberId} className="hint">
-              {m.displayName} gives {m.gives}, gets {m.gets}
-              {match.status === "proposed" && (m.accepted ? " · ✓ accepted" : " · hasn't answered yet")}
+            <p key={m.memberId} className="hint member-row">
+              <span>
+                {m.displayName} gives {m.gives}, gets {m.gets}
+                {match.status === "proposed" && (m.accepted ? " · ✓ accepted" : " · hasn't answered yet")}
+              </span>
+              <span className={`presence${m.online ? " online" : ""}`}>
+                <span className="presence-dot" aria-hidden="true" />
+                {m.online ? "Online now" : "Offline"}
+              </span>
             </p>
           ))}
         </div>

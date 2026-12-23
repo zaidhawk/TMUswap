@@ -58,6 +58,7 @@ export function Chat({ matchId, myUserId, canSend }: Props) {
     socket.on("typing", onTyping);
     return () => {
       clearTimeout(typingTimer);
+      socket.emit("match:leave", matchId);
       socket.off("connect", sync);
       socket.off("message:new", onMessage);
       socket.off("typing", onTyping);
